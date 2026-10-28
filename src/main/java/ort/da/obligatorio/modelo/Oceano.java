@@ -5,34 +5,51 @@ public class Oceano {
     private int cantCeldasH;
     private int cantCeldasV;
     private Flota flota;
-    // matriz celda
-    // lista barcos
+    private Celda[][] matriz;
 
-    public void validar() throws IngresoInvalidoException {
-        if (this.cantCeldasH < 6 || this.cantCeldasH > 12 || this.cantCeldasV < 6 || this.cantCeldasV > 12) {
-            throw new IngresoInvalidoException("Ingrese una cantidad comprendida entre 6 y 12 celdas ");
-        }
+    private static final int MIN_CELDAS = 6;
+    private static final int MAX_CELDAS = 12;
 
+    public int getCantCeldasH() {
+        return cantCeldasH;
     }
 
-    /*
-     * 3. Si el nombre del lugar de combate no es proporcionado, el sistema asignara
-     * un texto aleatorio de 6 caracteres alfabéticos
-     * en mayúsculas.
-     * 3. Si el nombre del lugar de combate ya existe se muestra el mensaje “No se
-     * puede librar más de una batalla en el mismo
-     * lugar, cambie de nombre”.
-     * 3. Si alguna cantidad de celdas del océano es menor a 6 o mayor a 12, se
-     * indica un error específico.
-     * 3. Si se ingresan más de 6 unidades de un tipo de embarcación, se indica un
-     * error específico.
-     * 3. Si todos los tipos de naves tienen 0 unidades, se indica un error
-     * específico.
-     * 3. Si el tamaño de la flota no entra en el océano, se indica un error
-     * específico. Para eso, el sistema debe validar que la
-     * densidad de ocupación de un océano sea menor al 25%, es decir, los barcos
-     * colocados ocupan menos de la cuarta parte
-     * de las celdas disponibles
-     */
+    public int getCantCeldasV() {
+        return cantCeldasV;
+    }
+
+    public Flota getFlota() {
+        return flota;
+    }
+
+    public Celda[][] getMatriz() {
+        return matriz;
+    }
+
+    public int cantCeldasOceano() {
+        return cantCeldasH * cantCeldasV;
+    }
+
+    public void validarCantCeldas() throws IngresoInvalidoException {
+        validarDimension(cantCeldasH);
+        validarDimension(cantCeldasV);
+    }
+
+    private void validarDimension(int cant) throws IngresoInvalidoException {
+        if (cant < MIN_CELDAS || cant > MAX_CELDAS) {
+            throw new IngresoInvalidoException(
+                    "La cantidad de celdas debe estar entre " + MIN_CELDAS + " y " + MAX_CELDAS
+                            + " (ingresó " + cant + ")");
+        }
+    }
+
+    public void validarDensidad() throws IngresoInvalidoException {
+        int celdasFlota = flota.cantCeldasFlota();
+        int celdasOceano = cantCeldasOceano();
+        if ((double) celdasFlota / celdasOceano < 0.25) {
+            throw new IngresoInvalidoException("La flota ocupa " + celdasFlota + " de " + celdasOceano
+                    + " celdas. Debe ocupar menos del 25% del océano.");
+        }
+    }
 
 }

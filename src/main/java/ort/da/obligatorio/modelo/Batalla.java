@@ -1,5 +1,7 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.ArrayList;
+
 public class Batalla {
 
     private String nombreBatalla;
@@ -7,7 +9,8 @@ public class Batalla {
     private Jugador ganador;
     private Jugador jugadorHumano;
     private Jugador jugadorMaquina;
-    // lista ronda agregar y estado
+    private Estado estado;
+    private ArrayList<Ronda> rondas = new ArrayList<>();
 
     public String getNombreBatalla() {
         return nombreBatalla;
@@ -27,6 +30,14 @@ public class Batalla {
 
     public Jugador getJugadorMaquina() {
         return jugadorMaquina;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public ArrayList<Ronda> getRondas() {
+        return rondas;
     }
 
     @Override
