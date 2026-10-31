@@ -1,5 +1,7 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.ArrayList;
+
 public class Fachada {
 
     private static Fachada instancia;
@@ -16,7 +18,24 @@ public class Fachada {
         return instancia;
     }
 
+    public ArrayList<Batalla> getBatallas() {
+        return sBatalla.getBatallas();
+    }
+
+    public ArrayList<TipoBarco> getTipoBarcos() {
+        return sBatalla.getTipoBarcos();
+    }
+
+    public ArrayList<TipoTactica> getTipoTacticas() {
+        return sBatalla.getTipoTacticas();
+    }
+
+    public void agregarTipoTactica(String nombre) {
+        sBatalla.agregarTipoTactica(nombre);
+    }
+
     public void agregarTipoBarco(String nombre, int tamanio) {
         sBatalla.agregarTipoBarco(nombre, tamanio);
     }
+
 }

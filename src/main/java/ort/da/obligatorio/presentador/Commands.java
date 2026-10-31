@@ -17,6 +17,7 @@ public class Commands {
 
     /**
      * Crea un Commands con cero o más comandos iniciales
+     * 
      * @param commands Comandos iniciales (puede ser vacío)
      * @return Nueva instancia de Commands
      */
@@ -26,6 +27,7 @@ public class Commands {
 
     /**
      * Agrega un comando al conjunto
+     * 
      * @param command Comando a agregar
      * @return Esta instancia (fluent API)
      */
@@ -36,6 +38,7 @@ public class Commands {
 
     /**
      * Agrega múltiples comandos al conjunto
+     * 
      * @param commands Comandos a agregar
      * @return Esta instancia (fluent API)
      */
@@ -43,4 +46,5 @@ public class Commands {
         this.commands.addAll(Arrays.asList(commands));
         return this;
     }
+
 }

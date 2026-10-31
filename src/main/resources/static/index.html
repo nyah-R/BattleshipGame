@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sala de operaciones</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>⚓ Sala de operaciones<small>Supervisa. Planifica. Combate.</small></h1>
+        <div class="lema">CADA BATALLA<br>NOS ACERCA<br>A LA VICTORIA</div>
+    </header>
+    <main>
+        <section class="panel">
+            <div class="stats">
+                <div class="stat ganadas"><span>Total de batallas ganadas</span><strong id="totalGanadas">0</strong>
+                </div>
+                <div class="stat perdidas"><span>Total de batallas perdidas</span><strong id="totalPerdidas">0</strong>
+                </div>
+                <div class="stat exito"><span>Éxito de la campaña</span><strong id="exito">0%</strong><small
+                        id="detalleExito"></small></div>
+                <button type="button" id="btnNueva" class="btn verde">+ Iniciar nueva batalla</button>
+            </div>
+            <h2>Listado de batallas</h2>
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lugar del combate</th>
+                            <th>Dimensiones del océano</th>
+                            <th>Estado</th>
+                            <th>Integridad de la flota propia</th>
+                            <th>Integridad de la flota enemiga</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaBatallas"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="pie">Grandes mares forjan grandes estrategas.</footer>
+</body>
+
+</html>

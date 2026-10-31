@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preparar una nueva batalla</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header class="cabecera">
+        <div class="marca">
+            <span class="ancla">⚓</span>
+            <span class="nombre-app">Batalla Naval</span>
+        </div>
+        <div class="lema">
+            CADA BATALLA NOS ACERCA<br>
+            <strong>A LA VICTORIA</strong>
+        </div>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>⚔️ Preparar una nueva batalla</h2>
+            <p class="sub">Configura el escenario, tu flota y la táctica del oponente. Luego podrás desplegar tus barcos
+                en el tablero.</p>
+            <form id="formPreparar">
+                <div class="grid3">
+                    <div class="card">
+                        <h3>Lugar del combate</h3>
+                        <p class="ayuda">Cada batalla tiene su propia historia.</p>
+                        <div class="campo">
+                            <label for="nombre">Nombre del combate</label>
+                            <input type="text" id="nombre" name="nombre">
+                        </div>
+                        <div class="campo">
+                            <label for="tactica">Táctica de juego del oponente</label>
+                            <select id="tactica" name="posTactica"></select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Océano</h3>
+                        <p class="ayuda">Define el tamaño del campo de batalla.</p>
+                        <div class="campo">
+                            <label for="ancho">Celdas horizontales (ancho)</label>
+                            <input type="number" id="ancho" name="ancho">
+                            <span class="ayuda">Mínimo: 6</span>
+                        </div>
+                        <div class="campo">
+                            <label for="alto">Celdas verticales (alto)</label>
+                            <input type="number" id="alto" name="alto">
+                            <span class="ayuda">Mínimo: 6</span>
+                        </div>
+                    </div>
+                    <div class="card flota">
+                        <h3>Flota</h3>
+                        <p class="ayuda">Define la cantidad de barcos de cada tipo.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipo de barco</th>
+                                    <th>Tamaño (celdas)</th>
+                                    <th>Cantidad (0 - 6)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaFlota"></tbody>
+                        </table>
+                        <div class="info">Ingrese una cantidad entre 0 y 6 para cada tipo de barco.</div>
+                    </div>
+                </div>
+            </form>
+            <div class="acciones">
+                <button type="button" id="btnVolver" class="btn sec">‹ Volver a la sala de operaciones</button>
+                <button type="button" id="btnContinuar" class="btn verde">Continuar ›</button>
+            </div>
+
+        </section>
+    </main>
+    <footer class="pie">
+        <p class="frase">Grandes mares forjan grandes estrategas.</p>
+    </footer>
+
+    <script type="module">
+
+        import CommandDispatcher from './commandDispatcher.js';
+
+        const View = CommandDispatcher.registerView('nuevaBatalla', {
+            urlInicio: '/nuevaBatalla/inicioCU',
+            onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
+            onException: (msg) => mostrarMensaje(msg)
+        });
+
+        View.handler('tiposTacticas', (tacticas) => {
+            const select = crearListaDesdeJson({
+                data: tacticas,
+                campoMostrar: 'nombre',
+                mostrarOpcionInicial: true,
+                id: 'tactica'
+            });
+            document.getElementById('tactica').outerHTML = select;
+        });
+
+        View.handler('tiposBarcos', (barcos) => {
+            const tabla = document.getElementById('tablaFlota');
+            tabla.innerHTML = '';
+
+            const iconos = ['🚢', '⚓', '🛳️', '🛥️', '🚤'];
+
+            barcos.forEach((barco, indice) => {
+                tabla.innerHTML += `
+            <tr>
+                <td>
+                    <div class="tipo-barco">
+                        <span class="icono-barco">${iconos[indice]}</span>
+                        <span>${barco.nombre}</span>
+                    </div>
+                </td>
+                <td>${barco.tamanio}</td>
+                <td>
+                    <input type="number" name="cantidades[${indice}]" value="0">
+                </td>
+            </tr> `;
+            });
+        });
+
+        CommandDispatcher.startView(View);
+    </script>
+    <script src="utilesVista.js"></script>
+</body>
+
+</html>

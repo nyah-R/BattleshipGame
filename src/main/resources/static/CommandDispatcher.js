@@ -2,7 +2,7 @@
  * ViewConfig - Configuración de ciclo de vida de una vista
  * Clase privada que encapsula handlers, URLs de inicio/cierre y error handlers
  * Permite marcado explícito de handlers sin mapeo manual
- * 
+ *
  * @example
  * // Múltiples handlers para el mismo comando (broadcast intencional)
  * view.handler('mensaje', fn1);
@@ -18,16 +18,16 @@ class ViewConfig {
     this.dataInicio = config.dataInicio;
     this.onError = config.onError;
     this.onException = config.onException;
-    
+
     // Map de arrays de handlers: comando -> [fn1, fn2, ...]
     this.handlers = new Map();
-    
+
     // Array de contextIds registrados
     this.contextIds = [];
-    
+
     // Función de cleanup acumulada
     this.cleanup = null;
-    
+
     // Flag de estado
     this.started = false;
   }
@@ -35,11 +35,11 @@ class ViewConfig {
   /**
    * Marca un handler para un comando específico
    * Permite múltiples handlers para el mismo comando (se ejecutan todos)
-   * 
+   *
    * @param {string} commandName - Nombre del comando
    * @param {Function} handlerFn - Función handler
    * @returns {Function} - Retorna la función original sin modificar
-   * 
+   *
    * @example
    * const handleAgenda = view.handler('agenda', (data) => {
    *   setContactos(data.contactos);
@@ -56,7 +56,7 @@ class ViewConfig {
   /**
    * Inicia la vista: registra handlers y ejecuta URL de inicio
    * MÉTODO PRIVADO - Usar CommandDispatcher.startView(viewConfig) en su lugar
-   * 
+   *
    * Si ya estaba iniciada, limpia y re-registra (útil para hot-reload)
    * ADVERTENCIA: Si se llama _start() múltiples veces, los handlers intermedios
    * registrados por componentes hijos entre llamadas se perderán.
@@ -159,7 +159,7 @@ class CommandDispatcher {
   mapFunctions(handlers, options = {}) {
     const contextId = Symbol('context');
     const functionsMap = new Map();
-    
+
     // Guardar funciones en el Map del contexto
     Object.entries(handlers).forEach(([name, handler]) => {
       if (typeof handler === 'function') {
@@ -201,7 +201,7 @@ class CommandDispatcher {
 
   /**
    * Registra una nueva vista con configuración de ciclo de vida
-   * 
+   *
    * @param {string} viewName - Nombre único de la vista
    * @param {Object} config - Configuración de la vista
    * @param {string} [config.urlInicio] - URL para notificar inicio
@@ -210,7 +210,7 @@ class CommandDispatcher {
    * @param {Function} [config.onError] - Handler de errores HTTP
    * @param {Function} [config.onException] - Handler de excepciones
    * @returns {ViewConfig} - Instancia de ViewConfig
-   * 
+   *
    * @example
    * const viewConfig = CommandDispatcher.registerView('Estados', {
    *   urlInicio: '/estados/vistaConectada',
@@ -228,9 +228,9 @@ class CommandDispatcher {
 
   /**
    * Inicia una vista registrada: registra handlers y ejecuta URL de inicio
-   * 
+   *
    * @param {ViewConfig} viewConfig - Vista a iniciar
-   * 
+   *
    * @example
    * const viewConfig = CommandDispatcher.registerView('Estados', {...});
    * viewConfig.handler('estados', fn);
@@ -242,9 +242,9 @@ class CommandDispatcher {
 
   /**
    * Finaliza una vista: ejecuta URL de cierre y limpia handlers
-   * 
+   *
    * @param {ViewConfig} viewConfig - Vista a finalizar
-   * 
+   *
    * @example
    * return () => CommandDispatcher.finishView(viewConfig);
    */
@@ -260,7 +260,7 @@ class CommandDispatcher {
    */
   notifyClose(url, data = {}) {
     let bodyData;
-    
+
     if (typeof data === 'string') {
       bodyData = data;
     } else {
@@ -296,7 +296,7 @@ class CommandDispatcher {
    */
   registerCloseView(url, data = {}, onBeforeClose = null) {
     this.closeViewUrl = { url, data };
-    
+
     if (onBeforeClose) {
       this.cleanupCallbacks.push(onBeforeClose);
     }
@@ -383,7 +383,7 @@ class CommandDispatcher {
    */
   async submit(url, data = {}) {
     let bodyData;
-    
+
     if (typeof data === 'string') {
       bodyData = data;
     } else {
@@ -425,11 +425,11 @@ class CommandDispatcher {
       try {
         // Si la respuesta está vacía, no hay nada que procesar
         if (!text || text.trim() === '') {
-            console.log('Respuesta vacía del servidor (sin comandos)');
-            return;
+          console.log('Respuesta vacía del servidor (sin comandos)');
+          return;
         }
         const json = JSON.parse(text);
-        
+
         // Contrato explícito: debe tener propiedad "commands"
         if (json.commands && Array.isArray(json.commands)) {
           this._processCommands(json.commands);
@@ -454,9 +454,9 @@ class CommandDispatcher {
   _processCommands(commands) {
     commands.forEach(command => {
       const { id, parametro } = command;
-      
+
       const matchingHandlers = [];
-      
+
       // Recolectar TODOS los handlers registrados para este comando
       this.contexts.forEach(context => {
         const handler = context.functions.get(id);
@@ -492,7 +492,7 @@ class CommandDispatcher {
    */
   _notifyError(status, text, url, data) {
     console.error('Error en submit:', { status, text, url, data });
-    
+
     let notified = false;
     this.contexts.forEach(context => {
       if (context.onError && typeof context.onError === 'function') {
@@ -516,7 +516,7 @@ class CommandDispatcher {
    */
   _notifyException(mensaje) {
     console.error('Excepción de aplicación:', mensaje);
-    
+
     let notified = false;
     this.contexts.forEach(context => {
       if (context.onException && typeof context.onException === 'function') {

@@ -12,6 +12,8 @@ public class Precarga {
         fachada.agregarTipoBarco("Submarino", 2);
         fachada.agregarTipoBarco("Destructor", 1);
 
-        // agregar luego las tacticas para la maquina
+        fachada.agregarTipoTactica("Secuencial");
+        fachada.agregarTipoTactica("Espiral");
+        fachada.agregarTipoTactica("CazaAtaque");
     }
 }
