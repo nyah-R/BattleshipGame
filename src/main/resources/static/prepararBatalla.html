@@ -72,7 +72,7 @@
             </form>
             <div class="acciones">
                 <button type="button" id="btnVolver" class="btn sec">‹ Volver a la sala de operaciones</button>
-                <button type="button" id="btnContinuar" class="btn verde">Continuar ›</button>
+                <button type="submit" form="formPreparar" id="btnContinuar" class="btn verde">Continuar ›</button>
             </div>
 
         </section>
@@ -96,7 +96,7 @@
                 data: tacticas,
                 campoMostrar: 'nombre',
                 mostrarOpcionInicial: true,
-                id: 'tactica'
+                id: 'posTactica'
             });
             document.getElementById('tactica').outerHTML = select;
         });
@@ -125,6 +125,13 @@
         });
 
         CommandDispatcher.startView(View);
+
+    document.getElementById('formPreparar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = serializarFormulario('formPreparar');
+      console.log('DATOS ENVIADOS:', datos);
+      CommandDispatcher.submit('/nuevaBatalla/crearBatalla', datos);
+    });
     </script>
     <script src="utilesVista.js"></script>
 </body>

@@ -9,7 +9,11 @@ public class Oceano {
 
     private static final int MIN_CELDAS = 6;
     private static final int MAX_CELDAS = 12;
-
+    public Oceano(int cantCeldasH, int cantCeldasV){
+        this.cantCeldasH = cantCeldasH;
+        this.cantCeldasV = cantCeldasV;
+        this.matriz = new Celda[cantCeldasV][cantCeldasH];
+    }
     public int getCantCeldasH() {
         return cantCeldasH;
     }

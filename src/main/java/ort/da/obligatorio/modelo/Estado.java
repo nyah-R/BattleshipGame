@@ -1,8 +1,13 @@
 package ort.da.obligatorio.modelo;
 
-public enum Estado {
-    EN_PREPARACION,
-    EN_COMBATE,
-    GANADA,
-    PERDIDA
+public class Estado {
+    private String nombre;
+
+    public Estado(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
 }
