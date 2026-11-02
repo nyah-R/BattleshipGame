@@ -1,9 +1,16 @@
 package ort.da.obligatorio.modelo;
 
-public class Jugador {
-    Oceano oceano;
+public abstract class Jugador {
 
-    public Jugador(Oceano oceano){
-         this.oceano = oceano;
+    private Oceano oceano;
+
+    public Jugador(Oceano oceano) {
+        this.oceano = oceano;
     }
+
+    public Oceano getOceano() {
+        return oceano;
+    }
+
+
 }

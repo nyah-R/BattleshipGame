@@ -12,8 +12,8 @@ public class Precarga {
         fachada.agregarTipoBarco("Submarino", 2);
         fachada.agregarTipoBarco("Destructor", 1);
 
-        fachada.agregarTipoTactica("Secuencial");
-        fachada.agregarTipoTactica("Espiral");
-        fachada.agregarTipoTactica("CazaAtaque");
+        fachada.agregarTipoTactica(FabricaTacticas.SECUENCIAL);
+        fachada.agregarTipoTactica(FabricaTacticas.ESPIRAL);
+        fachada.agregarTipoTactica(FabricaTacticas.CAZA_ATAQUE);
     }
 }

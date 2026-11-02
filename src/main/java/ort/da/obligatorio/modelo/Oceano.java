@@ -9,11 +9,13 @@ public class Oceano {
 
     private static final int MIN_CELDAS = 6;
     private static final int MAX_CELDAS = 12;
-    public Oceano(int cantCeldasH, int cantCeldasV){
+
+    public Oceano(int cantCeldasH, int cantCeldasV, Flota flota) {
         this.cantCeldasH = cantCeldasH;
         this.cantCeldasV = cantCeldasV;
-        this.matriz = new Celda[cantCeldasV][cantCeldasH];
+        this.flota = flota;
     }
+
     public int getCantCeldasH() {
         return cantCeldasH;
     }
@@ -39,6 +41,15 @@ public class Oceano {
         validarDimension(cantCeldasV);
     }
 
+    public void crearCeldas() {
+        this.matriz = new Celda[cantCeldasV][cantCeldasH];
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                matriz[i][j] = new Celda(i, j);
+            }
+        }
+    }
+
     private void validarDimension(int cant) throws IngresoInvalidoException {
         if (cant < MIN_CELDAS || cant > MAX_CELDAS) {
             throw new IngresoInvalidoException(
@@ -50,7 +61,7 @@ public class Oceano {
     public void validarDensidad() throws IngresoInvalidoException {
         int celdasFlota = flota.cantCeldasFlota();
         int celdasOceano = cantCeldasOceano();
-        if ((double) celdasFlota / celdasOceano < 0.25) {
+        if ((double) celdasFlota / celdasOceano >= 0.25) {
             throw new IngresoInvalidoException("La flota ocupa " + celdasFlota + " de " + celdasOceano
                     + " celdas. Debe ocupar menos del 25% del océano.");
         }

@@ -1,6 +1,7 @@
 package ort.da.obligatorio.modelo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Fachada {
 
@@ -37,5 +38,11 @@ public class Fachada {
     public void agregarTipoBarco(String nombre, int tamanio) {
         sBatalla.agregarTipoBarco(nombre, tamanio);
     }
+
+    public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades) {
+        return sBatalla.crearBatalla(nom, tac, celdasH, celdasV, cantidades);
+    }
+
+    
 
 }
