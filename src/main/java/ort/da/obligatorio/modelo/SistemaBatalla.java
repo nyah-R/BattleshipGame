@@ -1,6 +1,7 @@
 package ort.da.obligatorio.modelo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SistemaBatalla {
 
@@ -31,4 +32,12 @@ public class SistemaBatalla {
     }
 
     // falta agregarBatalla (hay que ver si con objeto entero o atributos)
+
+    public Batalla crearBatalla(String nombre, TipoTactica tactica, int celdasH, int celdasV,
+            List<Integer> cantidades) {
+        // Batalla batalla = new Batalla();
+
+        return null;
+
+    }
 }

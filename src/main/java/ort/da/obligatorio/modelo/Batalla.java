@@ -5,23 +5,20 @@ import java.util.ArrayList;
 public class Batalla {
 
     private String nombreBatalla;
-    private Tactica tactica;
-    private Jugador ganador;
     private Jugador jugadorHumano;
     private Jugador jugadorMaquina;
-    private Estado estado;
+    private EstadoBatalla estado = new EstadoPreparacion(this); 
     private ArrayList<Ronda> rondas = new ArrayList<>();
+
+    public Batalla(String nombreBatalla, Jugador jugadorHumano, Jugador jugadorMaquina) {
+        this.nombreBatalla = nombreBatalla;
+        this.jugadorHumano = jugadorHumano;
+        this.jugadorMaquina = jugadorMaquina;
+
+    }
 
     public String getNombreBatalla() {
         return nombreBatalla;
-    }
-
-    public Tactica getTactica() {
-        return tactica;
-    }
-
-    public Jugador getGanador() {
-        return ganador;
     }
 
     public Jugador getJugadorHumano() {
@@ -32,8 +29,12 @@ public class Batalla {
         return jugadorMaquina;
     }
 
-    public Estado getEstado() {
+    public EstadoBatalla getEstado() { // este quizas no va
         return estado;
+    }
+
+    protected void cambiarEstado(EstadoBatalla estado) {
+        this.estado = estado;
     }
 
     public ArrayList<Ronda> getRondas() {
@@ -47,14 +48,24 @@ public class Batalla {
     }
 
     private void asignarNombre() {
-
+        String letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String nombre = "";
+        for (int i = 0; i < 6; i++) {
+            int posicion = (int) (Math.random() * 26); // Math.random devuelve número decimal entre 0.0 y 0.999...
+            nombre = nombre + letras.charAt(posicion);
+        }
+        this.nombreBatalla = nombre;
     }
 
     public void validar() {
-        if (this.nombreBatalla.isBlank()) {
+        if (this.nombreBatalla == null || this.nombreBatalla.isBlank()) {
             asignarNombre();
         }
 
+    }
+
+    public Jugador ganador() {
+        return null; // a implementar
     }
 
 }
