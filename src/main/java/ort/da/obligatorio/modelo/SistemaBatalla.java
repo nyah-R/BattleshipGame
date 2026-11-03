@@ -31,8 +31,6 @@ public class SistemaBatalla {
         tipoTacticas.add(new TipoTactica(nombre));
     }
 
-    // falta agregarBatalla (hay que ver si con objeto entero o atributos)
-
     public Batalla crearBatalla(String nombre, TipoTactica tactica, int celdasH, int celdasV,
             List<Integer> cantidades) {
         // Batalla batalla = new Batalla();

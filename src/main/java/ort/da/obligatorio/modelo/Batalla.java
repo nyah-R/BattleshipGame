@@ -7,14 +7,13 @@ public class Batalla {
     private String nombreBatalla;
     private Jugador jugadorHumano;
     private Jugador jugadorMaquina;
-    private EstadoBatalla estado = new EstadoPreparacion(this); 
+    private EstadoBatalla estado = new EstadoPreparacion(this);
     private ArrayList<Ronda> rondas = new ArrayList<>();
 
     public Batalla(String nombreBatalla, Jugador jugadorHumano, Jugador jugadorMaquina) {
         this.nombreBatalla = nombreBatalla;
         this.jugadorHumano = jugadorHumano;
         this.jugadorMaquina = jugadorMaquina;
-
     }
 
     public String getNombreBatalla() {
@@ -64,8 +63,8 @@ public class Batalla {
 
     }
 
-    public Jugador ganador() {
-        return null; // a implementar
+    public Jugador getGanador() {
+        return estado.getGanador();
     }
 
 }

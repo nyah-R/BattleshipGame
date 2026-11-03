@@ -6,4 +6,9 @@ public class EstadoCombate extends EstadoBatalla {
         super(batalla, "EnCombate");
     }
 
+    @Override
+    public Jugador getGanador() {
+        return null;
+    }
+
 }

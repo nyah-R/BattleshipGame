@@ -4,11 +4,13 @@ public class Celda {
 
     private int fila;
     private int columna;
+    private Barco barco;
     private boolean disparada;
 
     public Celda(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
+        barco = null;
         this.disparada = false;
     }
 
@@ -22,6 +24,14 @@ public class Celda {
 
     public boolean isDisparada() {
         return disparada;
+    }
+
+    
+    protected void setBarco(Barco b) throws IngresoInvalidoException {
+        if (barco != null) {
+            throw new IngresoInvalidoException("La celda seleccionada ya posee un barco");
+        }
+        barco = b;
     }
 
 }
