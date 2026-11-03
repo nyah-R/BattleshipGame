@@ -34,15 +34,11 @@ public class Flota {
             throw new IngresoInvalidoException("La flota debe tener al menos un barco");
         for (Barco b : barcos) {
             if (cantidadPorTipo(b) > MAX_POR_TIPO) {
-                throw new IngresoInvalidoException("No se pueden ingresar más de " + MAX_POR_TIPO
-                        + " unidades de " + b.getNombre());
+                throw new IngresoInvalidoException(
+                        "No se pueden ingresar más de " + MAX_POR_TIPO + " unidades de " + b.getNombre());
             }
         }
 
-    }
-
-    public void agregarBarcos() {
-        
     }
 
     private int cantidadPorTipo(Barco b) {
@@ -53,5 +49,9 @@ public class Flota {
             }
         }
         return cantPorTipo;
+    }
+
+    public void agregarBarcos() {
+
     }
 }

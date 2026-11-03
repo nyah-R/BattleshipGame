@@ -7,16 +7,16 @@ public class Barco {
     private TipoBarco tipo;
     private ArrayList<Celda> celdas = new ArrayList<>();
 
-    public String getNombre() {
-        return tipo.getNombre();
+    public Barco(TipoBarco tipo) {
+        this.tipo = tipo;
     }
 
     public TipoBarco getTipo() {
         return tipo;
     }
 
-    public ArrayList<Celda> getCeldas() {
-        return celdas;
+    public String getNombre() {
+        return tipo.getNombre();
     }
 
     public int getTamanio() {
@@ -41,4 +41,14 @@ public class Barco {
         return estaUbicado() && cantCeldasIntactas() == 0;
     }
 
+    public void agregarCelda(Celda celda) throws IngresoInvalidoException {
+        if (celda == null) {
+            throw new IngresoInvalidoException("Debe seleccionar una celda valida");
+        }
+        if (celdas.size() >= getTamanio()) {
+            throw new IngresoInvalidoException("El barco ya alcanzó su capacidad máxima");
+        }
+        celda.setBarco(this);
+        celdas.add(celda);
+    }
 }

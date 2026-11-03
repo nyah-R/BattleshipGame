@@ -18,6 +18,9 @@ public abstract class EstadoBatalla {
         return nombre;
     }
 
-    // poner los metodos abstractos que implementa la batalla
+    public abstract Jugador getGanador();
+
+
+
 
 }

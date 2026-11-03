@@ -8,4 +8,9 @@ public class EstadoPreparacion extends EstadoBatalla {
         super(batalla, "EnPreparacion");
     }
 
+    @Override
+    public Jugador getGanador() {
+        return null;
+    }
+
 }
