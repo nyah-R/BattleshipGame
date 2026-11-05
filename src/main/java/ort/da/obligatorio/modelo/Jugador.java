@@ -12,5 +12,8 @@ public abstract class Jugador {
         return oceano;
     }
 
+    public boolean perdio() {
+       return oceano.flotaHundida();
+    }
 
 }

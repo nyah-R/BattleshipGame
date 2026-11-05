@@ -26,7 +26,6 @@ public class Celda {
         return disparada;
     }
 
-    
     protected void setBarco(Barco b) throws IngresoInvalidoException {
         if (barco != null) {
             throw new IngresoInvalidoException("La celda seleccionada ya posee un barco");

@@ -34,8 +34,9 @@ public class SistemaBatalla {
     public Batalla crearBatalla(String nombre, TipoTactica tactica, int celdasH, int celdasV,
             List<Integer> cantidades) {
         // Batalla batalla = new Batalla();
+        // creo una batalla, la valido ( por si no tiene nombre se le asigna)
+        // chequeo que no este repetido el nombre?
 
         return null;
-
     }
 }

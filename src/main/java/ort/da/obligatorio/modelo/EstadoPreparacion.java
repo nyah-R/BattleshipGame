@@ -2,7 +2,8 @@ package ort.da.obligatorio.modelo;
 
 public class EstadoPreparacion extends EstadoBatalla {
 
-    // no paso el nombre por el constructor porque todos los EstadosPreparacion tienen el mismo nombre,
+    // no paso el nombre por el constructor porque todos los EstadosPreparacion
+    // tienen el mismo nombre,
     // => lo seteo fijo
     public EstadoPreparacion(Batalla batalla) {
         super(batalla, "EnPreparacion");
@@ -10,7 +11,7 @@ public class EstadoPreparacion extends EstadoBatalla {
 
     @Override
     public Jugador getGanador() {
-        return null;
+        return null; // sin ganador mientras la batalla no finalizó
     }
 
 }
