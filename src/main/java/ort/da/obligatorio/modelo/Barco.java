@@ -48,6 +48,9 @@ public class Barco {
         if (celdas.size() >= getTamanio()) {
             throw new IngresoInvalidoException("El barco ya alcanzó su capacidad máxima");
         }
+        if (celdas.contains(celda)) {
+            throw new IngresoInvalidoException("El barco ya tiene una parte ubicada en esa celda.");
+        }
         celda.setBarco(this);
         celdas.add(celda);
     }

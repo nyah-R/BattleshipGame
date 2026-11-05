@@ -4,12 +4,19 @@ import java.util.ArrayList;
 
 public class Flota {
 
-    private ArrayList<Barco> barcos = new ArrayList<>();
+    private ArrayList<Barco> barcos;
+    // Esta porque se necesita guardar el orden cronologico de las bajas
+    private ArrayList<Barco> barcosHundidos = new ArrayList<>();
 
     private static final int MAX_POR_TIPO = 6;
 
-    public ArrayList<Barco> getBarcos() {
-        return barcos;
+    public Flota(ArrayList<Barco> barcos) throws IngresoInvalidoException {
+        this.barcos = barcos;
+        validarFlota();
+    }
+
+    public ArrayList<Barco> getBarcosHundidos() {
+        return barcosHundidos;
     }
 
     // Suma los tamaños de todos los barcos
@@ -31,7 +38,7 @@ public class Flota {
 
     public void validarFlota() throws IngresoInvalidoException {
         if (barcos.isEmpty())
-            throw new IngresoInvalidoException("La flota debe tener al menos un barco");
+            throw new IngresoInvalidoException("La flota debe contener al menos un barco.");
         for (Barco b : barcos) {
             if (cantidadPorTipo(b) > MAX_POR_TIPO) {
                 throw new IngresoInvalidoException(
@@ -54,4 +61,19 @@ public class Flota {
     public void agregarBarcos() {
 
     }
+
+    protected void agregarBarcoHundido(Barco b) {
+        barcosHundidos.add(b);
+    }
+
+    
+    public boolean estaHundida() {
+        for (Barco barco : barcos) {
+            if (!barco.estaHundido()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

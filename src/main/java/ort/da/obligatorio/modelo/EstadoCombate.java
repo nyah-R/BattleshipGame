@@ -8,7 +8,7 @@ public class EstadoCombate extends EstadoBatalla {
 
     @Override
     public Jugador getGanador() {
-        return null;
+        return null; // sin ganador mientras la batalla no finalizó
     }
 
 }

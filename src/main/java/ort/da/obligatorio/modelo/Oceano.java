@@ -67,4 +67,7 @@ public class Oceano {
         }
     }
 
+    public boolean flotaHundida() {
+        return flota.estaHundida();
+    }
 }
