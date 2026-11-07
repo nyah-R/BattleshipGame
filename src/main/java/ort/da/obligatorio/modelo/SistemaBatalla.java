@@ -21,6 +21,14 @@ public class SistemaBatalla {
         return tipoTacticas;
     }
 
+    public int batallasGanadas() {
+        int contador = 0;
+        for (Batalla batalla : batallas) {
+
+        }
+        return 0; // null
+    }
+
     // Agregados
 
     public void agregarTipoBarco(String nombre, int tamanio) {
