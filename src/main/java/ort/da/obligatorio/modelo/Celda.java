@@ -10,7 +10,7 @@ public class Celda {
     public Celda(int fila, int columna) {
         this.fila = fila;
         this.columna = columna;
-        barco = null;
+        this.barco = null;
         this.disparada = false;
     }
 

@@ -7,6 +7,7 @@ public class Barco {
     private TipoBarco tipo;
     private ArrayList<Celda> celdas = new ArrayList<>();
 
+    // sin celdas al inicio, aun no esta posicionado
     public Barco(TipoBarco tipo) {
         this.tipo = tipo;
     }
@@ -41,7 +42,7 @@ public class Barco {
         return estaUbicado() && cantCeldasIntactas() == 0;
     }
 
-    public void agregarCelda(Celda celda) throws IngresoInvalidoException {
+    protected void agregarCelda(Celda celda) throws IngresoInvalidoException {
         if (celda == null) {
             throw new IngresoInvalidoException("Debe seleccionar una celda valida");
         }

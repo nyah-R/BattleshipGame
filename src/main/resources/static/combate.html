@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Librar batalla</title>
     <link rel="stylesheet" href="css/estilos.css">
+
 </head>
 
 <body>
@@ -23,11 +24,34 @@
             <div class="juego">
                 <div id="tablero"></div>
             </div>
-            <div class="acciones izq"><button type="button" id="btnVolver" class="btn">‹ Volver a la sala de
-                    operaciones</button></div>
+            <div class="acciones izq"><button type="button" id="btnVolver" class="btn">
+                    ‹ Volver a la sala de operaciones</button></div>
         </section>
     </main>
-    <footer class="pie">Grandes mares forjan grandes estrategas.</footer>
+    <footer class="pie">
+        <p class="frase">Grandes mares forjan grandes estrategas.</p>
+    </footer>
+
+    <script type="module">
+
+        import CommandDispatcher from "./CommandDispatcher.js";
+        import BattleShipBoard from "./BattleShipBoard.js";
+
+        const view = CommandDispatcher.registerView('combate', {
+            urlInicio: "/combate/inicializarVista"
+        });
+
+
+        const board = new BattleShipBoard(
+            document.getElementById("tablero"),
+            CommandDispatcher, { tamanoFuente: 14, tamanoIcono: 25 }
+        );
+        
+        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/')
+
+        CommandDispatcher.startView(view);
+
+    </script>
 </body>
 
 </html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desplegando la flota</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>⚓ Desplegando la flota<small>Supervisa. Planifica. Combate.</small></h1>
+        <div class="lema">CADA BATALLA<br>NOS ACERCA<br>A LA VICTORIA</div>
+    </header>
+    <main>
+        <section class="panel">
+            <h2>Desplegando la flota</h2>
+            <h4>Lugar del combate: <span id="lugar"></span></h4>
+
+            <div class="juego con-lateral">
+                <div id="tablero"></div>
+
+                <aside class="lateral">
+                    <h3>Barcos disponibles</h3>
+                    <ol id="listaBarcos"></ol>
+
+                    <div class="orientacion">
+                        <h3>Orientación</h3>
+                        <label><input type="radio" name="orientacion" value="H" checked> Horizontal</label>
+                        <label><input type="radio" name="orientacion" value="V"> Vertical</label>
+                    </div>
+
+                    <div id="leyenda" class="leyenda"></div>
+
+                    <button type="button" id="btnLibrar" class="btn verde">Librar batalla ›</button>
+                </aside>
+            </div>
+
+            <div class="acciones izq">
+                <button type="button" id="btnVolver" class="btn">‹ Volver a la sala de operaciones</button>
+            </div>
+        </section>
+    </main>
+    <footer class="pie">
+        <p class="frase">Grandes mares forjan grandes estrategas.</p>
+    </footer>
+
+    <script src="utilesVista.js"></script>
+
+    <script type="module">
+
+        import CommandDispatcher from "./CommandDispatcher.js";
+        import BattleShipBoard from "./BattleShipBoard.js";
+
+        const view = CommandDispatcher.registerView('desplegarFlota', {
+            urlInicio: '/desplegarFlota/inicializarVista',
+            onError: () => mostrarMensaje('Error de comunicación con el servidor'),
+            onException: (msg) => mostrarMensaje(msg)
+        });
+
+
+        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/');
+
+        const board = new BattleShipBoard(
+            document.getElementById("tablero"),
+            CommandDispatcher, { tamanoFuente: 14, tamanoIcono: 25 }
+        );
+
+        CommandDispatcher.startView(view);
+    </script>
+</body>
+
+</html>

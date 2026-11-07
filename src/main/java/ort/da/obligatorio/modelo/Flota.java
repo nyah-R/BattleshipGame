@@ -40,7 +40,7 @@ public class Flota {
         if (barcos.isEmpty())
             throw new IngresoInvalidoException("La flota debe contener al menos un barco.");
         for (Barco b : barcos) {
-            if (cantidadPorTipo(b) > MAX_POR_TIPO) {
+            if (cantidadPorTipo(b.getTipo()) > MAX_POR_TIPO) {
                 throw new IngresoInvalidoException(
                         "No se pueden ingresar más de " + MAX_POR_TIPO + " unidades de " + b.getNombre());
             }
@@ -48,10 +48,10 @@ public class Flota {
 
     }
 
-    private int cantidadPorTipo(Barco b) {
+    private int cantidadPorTipo(TipoBarco tb) {
         int cantPorTipo = 0;
         for (Barco barco : barcos) {
-            if (barco.getTipo() == b.getTipo()) {
+            if (barco.getTipo() == tb) {
                 cantPorTipo++;
             }
         }
@@ -66,7 +66,6 @@ public class Flota {
         barcosHundidos.add(b);
     }
 
-    
     public boolean estaHundida() {
         for (Barco barco : barcos) {
             if (!barco.estaHundido()) {
