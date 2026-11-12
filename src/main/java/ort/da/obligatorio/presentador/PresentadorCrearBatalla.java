@@ -24,7 +24,7 @@ public class PresentadorCrearBatalla {
     }
 
     @PostMapping("/iniciarCU")
-    public Commands inicioCU() {
+    public Commands iniciarCU() {
         return Commands.create(tiposTacticas(), tiposBarcos());
     }
 
@@ -37,13 +37,15 @@ public class PresentadorCrearBatalla {
             tipoTactica = fachada.getTipoTacticas().get(posTipoTactica);
         }
         Batalla b = fachada.crearBatalla(nombre, tipoTactica, cantCol, cantFila, cantBarcos);
-        return Commands.create(batallaCreada(b.getNombreBatalla()));
+        return Commands.create(batallaExitosa(b.getNombreBatalla()));
     }
 
     // COMANDOS
 
-    private Command batallaCreada(String nombre) {
-        return new Command("batallaCreada", nombre);
+    // El presentador es independiente de la vista, no deberia conocerlas. Por eso
+    // solo mando el comando vacio, la vista es quien sabe a cual otra ir
+    private Command batallaExitosa(String nombreBatalla) {
+        return new Command("batallaExitosa", nombreBatalla);
     }
 
     private Command tiposTacticas() {

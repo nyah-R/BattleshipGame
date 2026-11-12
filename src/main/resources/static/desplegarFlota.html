@@ -50,7 +50,7 @@
 
     <script type="module">
 
-        import CommandDispatcher from "./CommandDispatcher.js";
+        import CommandDispatcher from '/CommandDispatcher.js';
         import BattleShipBoard from "./BattleShipBoard.js";
 
         const view = CommandDispatcher.registerView('desplegarFlota', {
@@ -68,6 +68,7 @@
         );
 
         CommandDispatcher.startView(view);
+        
     </script>
 </body>
 

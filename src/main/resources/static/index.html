@@ -42,6 +42,65 @@
             </div>
         </section>
     </main>
+
+    <script type="module">
+
+        import CommandDispatcher from '/CommandDispatcher.js';
+
+        const View = CommandDispatcher.registerView('salaOperaciones', {
+            urlInicio: '/salaOperaciones/iniciarCU',
+            onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
+            onException: (msg) => mostrarMensaje(msg)
+        });
+
+        const totalGanadas = document.getElementById('totalGanadas');
+        const totalPerdidas = document.getElementById('totalPerdidas');
+        const exito = document.getElementById('exito');
+        const tBodyBatallas = document.getElementById('tablaBatallas');
+        const detalleExito = document.getElementById('detalleExito');
+
+
+        View.handler('estadisticas', (e) => {
+            totalGanadas.textContent = e.batallasGanadas;
+            totalPerdidas.textContent = e.batallasPerdidas;
+            exito.textContent = e.exitoDeCampania + '%';
+            detalleExito.textContent = '( ' + e.batallasGanadas + ' de ' + (e.batallasGanadas + e.batallasPerdidas) + ' batallas)';
+
+        });
+
+        View.handler('batallas', (batallas) => {
+            tBodyBatallas.innerHTML = '';
+            batallas.forEach(batalla => {
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${batalla.nombre}</td>
+                    <td>${batalla.dimensiones}</td>
+                    <td>${batalla.estado}</td>
+                    <td>${batalla.integridadFlotaPropia}</td>
+                    <td>${batalla.integridadFlotaEnemiga}</td>
+                    <td> <button class="btnEntrar" data-nombre="${batalla.nombre}"> Entrar > </button></td>
+                `;
+                tBodyBatallas.appendChild(fila);
+            });
+        });
+
+        //
+
+        tBodyBatallas.addEventListener('click', (event) => {
+            const boton = event.target.closest('.btnEntrar');
+            if (boton) {
+                const nombre = boton.dataset.nombre;
+                CommandDispatcher.submit('/salaOperaciones/entrar', {
+                    nombre: nombre
+                });
+            }
+        });
+
+
+        CommandDispatcher.startView(View);
+
+    </script>
+    <script src="utilesVista.js"></script>
 </body>
 
 </html>

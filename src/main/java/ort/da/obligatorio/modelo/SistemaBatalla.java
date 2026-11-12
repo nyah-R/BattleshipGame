@@ -24,12 +24,30 @@ public class SistemaBatalla {
     public int batallasGanadas() {
         int contador = 0;
         for (Batalla batalla : batallas) {
-
+            if (batalla.esGanada()) {
+                contador++;
+            }
         }
-        return 0; // null
+        return contador;
     }
 
-    // Agregados
+    public int batallasPerdidas() {
+        int contador = 0;
+        for (Batalla batalla : batallas) {
+            if (batalla.esPerdida()) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
+    // no double segun ejemplo en letra (12 batallas / 19)
+    public int exitoDeCampania() {
+        if (batallas.size() == 0) {
+            return 0;
+        }
+        return (batallasGanadas() / batallas.size()) * 100;
+    }
 
     public void agregarTipoBarco(String nombre, int tamanio) {
         tipoBarcos.add(new TipoBarco(nombre, tamanio));

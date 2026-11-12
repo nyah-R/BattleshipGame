@@ -15,4 +15,12 @@ public class EstadoFinalizada extends EstadoBatalla {
         return ganador;
     }
 
+    @Override
+    public String getNombre() {
+        if (getBatalla().esGanada()) {
+            return "Ganada";
+        }
+        return "Perdida";
+    }
+
 }

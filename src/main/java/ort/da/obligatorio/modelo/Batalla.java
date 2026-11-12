@@ -14,7 +14,7 @@ public class Batalla {
         this.nombreBatalla = nombreBatalla;
         this.jugadorHumano = jugadorHumano;
         this.jugadorMaquina = jugadorMaquina;
-        estado =  new EstadoPreparacion(this);
+        estado = new EstadoPreparacion(this);
     }
 
     public String getNombreBatalla() {
@@ -29,15 +29,39 @@ public class Batalla {
         return jugadorMaquina;
     }
 
-    public EstadoBatalla getEstado() { // este quizas no va
-        return estado;
+    public String getNombreEstado() {
+        return estado.getNombre();
+    }
+
+    public int cantCeldasSanasPropias() {
+        return jugadorHumano.cantCeldasSanas();
+    }
+
+    public int cantCeldasFlotaPropia() {
+        return jugadorHumano.cantCeldasFlota();
+    }
+
+    public int cantCeldasSanasEnemigas() {
+        return jugadorMaquina.cantCeldasSanas();
+    }
+
+    public int cantCeldasFlotaEnemiga() {
+        return jugadorMaquina.cantCeldasFlota();
+    }
+
+    public int getCantCeldasH() {
+        return jugadorHumano.getCantCeldasH();
+    }
+
+    public int getCantCeldasV() {
+        return jugadorHumano.getCantCeldasV();
     }
 
     protected void cambiarEstado(EstadoBatalla estado) {
         this.estado = estado;
     }
 
-    public ArrayList<Ronda> getRondas() {
+    protected  ArrayList<Ronda> getRondas() {
         return rondas;
     }
 
@@ -66,6 +90,14 @@ public class Batalla {
 
     public Jugador getGanador() {
         return estado.getGanador();
+    }
+
+    public boolean esGanada() {
+        return getGanador() == jugadorHumano;
+    }
+
+    public boolean esPerdida() {
+        return getGanador() == jugadorMaquina;
     }
 
 }

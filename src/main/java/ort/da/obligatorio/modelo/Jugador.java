@@ -13,7 +13,23 @@ public abstract class Jugador {
     }
 
     public boolean perdio() {
-       return oceano.flotaHundida();
+        return oceano.flotaHundida();
+    }
+
+    public int cantCeldasSanas() {
+        return oceano.cantCeldasSanas();
+    }
+
+    public int cantCeldasFlota() {
+        return oceano.cantCeldasFlota();
+    }
+
+    public int getCantCeldasH() {
+        return oceano.getCantCeldasH();
+    }
+
+    public int getCantCeldasV() {
+        return oceano.getCantCeldasV();
     }
 
 }
