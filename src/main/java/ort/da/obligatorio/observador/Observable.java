@@ -1,6 +1,7 @@
 package ort.da.obligatorio.observador;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Observable {
 
@@ -17,8 +18,15 @@ public class Observable {
     }
 
     public void notificar(Object evento) {
-        for (Observador observador : observadores) {
-        observador.actualizar(evento, this);
+        List<Observador> copia = new ArrayList<>(observadores);
+        for (Observador observador : copia) {
+            try {
+                observador.actualizar(evento, this);
+            } catch (Exception e) {
+                System.err.println("Error al notificar evento: " + e.getMessage());
+                e.printStackTrace();
+            }
+
         }
     }
 }

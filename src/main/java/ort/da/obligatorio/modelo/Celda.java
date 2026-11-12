@@ -22,11 +22,30 @@ public class Celda {
         return columna;
     }
 
-    public boolean isDisparada() {
+    public Barco getBarco() {
+        return barco;
+    }
+
+    public boolean fueDisparada() {
         return disparada;
     }
 
-    protected void setBarco(Barco b) throws IngresoInvalidoException {
+    public boolean tieneBarco() {
+        return barco != null;
+    }
+
+    public void disparar() throws IngresoInvalidoException {
+        if (fueDisparada()) {
+            throw new IngresoInvalidoException("La celda ya fue disparada");
+        }
+        disparada = true;
+
+    }
+
+    protected void ponerBarco(Barco b) throws IngresoInvalidoException {
+        if (b == null) {
+            throw new IngresoInvalidoException("Debe indicar un barco");
+        }
         if (barco != null) {
             throw new IngresoInvalidoException("La celda seleccionada ya posee un barco");
         }

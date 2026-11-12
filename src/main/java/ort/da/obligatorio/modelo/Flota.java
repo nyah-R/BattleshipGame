@@ -58,11 +58,8 @@ public class Flota {
         return cantPorTipo;
     }
 
-    public void agregarBarcos() {
 
-    }
-
-    protected void agregarBarcoHundido(Barco b) {
+    private void agregarBarcoHundido(Barco b) {
         barcosHundidos.add(b);
     }
 
@@ -74,5 +71,16 @@ public class Flota {
         }
         return true;
     }
+
+    // para saber si estan todos posicionados o falta alguno
+    public boolean barcosPosicionados() {
+        for (Barco barco : barcos) {
+            if (!barco.estaUbicado()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
 }

@@ -6,7 +6,7 @@ public class EstadoPreparacion extends EstadoBatalla {
     // tienen el mismo nombre,
     // => lo seteo fijo
     public EstadoPreparacion(Batalla batalla) {
-        super(batalla, "EnPreparacion");
+        super(batalla, "En preparación");
     }
 
     @Override

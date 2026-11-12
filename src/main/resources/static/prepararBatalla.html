@@ -83,13 +83,21 @@
 
     <script type="module">
 
-        import CommandDispatcher from './commandDispatcher.js';
+        import CommandDispatcher from '/CommandDispatcher.js';
 
         const View = CommandDispatcher.registerView('nuevaBatalla', {
             urlInicio: '/nuevaBatalla/iniciarCU',
             onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
             onException: (msg) => mostrarMensaje(msg)
         });
+
+
+        const formPreparar = document.getElementById('formPreparar');
+        const nombre = document.getElementById('nombre');
+        const tablaFlota = document.getElementById('tablaFlota');
+        const btnVolver = document.getElementById('btnVolver');
+        const btnContinuar = document.getElementById('btnContinuar');
+
 
         View.handler('tiposTacticas', (tacticas) => {
             const select = crearListaDesdeJson({
@@ -102,40 +110,39 @@
         });
 
         View.handler('tiposBarcos', (barcos) => {
-            const tabla = document.getElementById('tablaFlota');
-            tabla.innerHTML = '';
-
+            tablaFlota.innerHTML = '';
             const iconos = ['🚢', '⚓', '🛳️', '🛥️', '🚤'];
-
-
             barcos.forEach((barco, indice) => {
                 tabla.innerHTML += `
-            <tr>
-                <td>
-                    <div class="tipo-barco">
-                        <span class="icono-barco">${iconos[indice] ?? '🚢'}</span>
-                        <span>${barco.nombre}</span>
-                    </div>
-                </td>
-                <td>${barco.tamanio}</td>
-                <td>
-                    <input type="number" name="cantBarcos" value="0">
-                </td>
-            </tr> `;
+                <tr>
+                    <td>
+                        <div class="tipo-barco">
+                            <span class="icono-barco">${iconos[indice] ?? '🚢'}</span><span>${barco.nombre}</span>
+                        </div>
+                    </td>
+                    <td>${barco.tamanio}</td>
+                    <td><input type="number" name="cantBarcos" data-tipo="${barco.nombre}"  value="0"></td>
+                </tr> `;
             });
+        });
+
+
+        View.handler('batallaExitosa', (nombreBatalla) => {
+            window.location.href = '/desplegarFlota.html';
         });
 
         CommandDispatcher.startView(View);
 
-        document.getElementById('formPreparar').addEventListener('submit', (e) => {
+        btnVolver.addEventListener('click', () => document.location.href = '/')
+
+        // le paso el nombre del tipoBarco y la cantidad que se seleccionó
+        formPreparar.addEventListener('submit', (e) => {
             e.preventDefault();
-            const datos = serializarFormulario('formPreparar');
-            console.log('DATOS ENVIADOS:', datos);
+
+
             CommandDispatcher.submit('/nuevaBatalla/crearBatalla', datos);
         });
 
-
-        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/')
 
     </script>
     <script src="utilesVista.js"></script>

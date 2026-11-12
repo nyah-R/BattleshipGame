@@ -7,7 +7,6 @@ public class Barco {
     private TipoBarco tipo;
     private ArrayList<Celda> celdas = new ArrayList<>();
 
-    // sin celdas al inicio, aun no esta posicionado
     public Barco(TipoBarco tipo) {
         this.tipo = tipo;
     }
@@ -25,21 +24,21 @@ public class Barco {
     }
 
     public boolean estaUbicado() {
-        return tipo.getTamanio() == celdas.size();
+        return getTamanio() == celdas.size();
+    }
+
+    public boolean estaHundido() {
+        return estaUbicado() && cantCeldasIntactas() == 0;
     }
 
     public int cantCeldasIntactas() {
         int cant = 0;
         for (Celda celda : celdas) {
-            if (!celda.isDisparada()) {
+            if (!celda.fueDisparada()) {
                 cant++;
             }
         }
         return cant;
-    }
-
-    public boolean estaHundido() {
-        return estaUbicado() && cantCeldasIntactas() == 0;
     }
 
     protected void agregarCelda(Celda celda) throws IngresoInvalidoException {
@@ -52,7 +51,7 @@ public class Barco {
         if (celdas.contains(celda)) {
             throw new IngresoInvalidoException("El barco ya tiene una parte ubicada en esa celda.");
         }
-        celda.setBarco(this);
+        celda.ponerBarco(this);
         celdas.add(celda);
     }
 }

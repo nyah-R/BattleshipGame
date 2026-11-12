@@ -190,13 +190,15 @@ a.volver:hover {
     display: block;
     font-size: .8rem;
     color: var(--tinta-2);
+    margin-bottom: .4rem;
 }
+
 
 .stat strong {
     display: block;
     min-height: 2.4rem;
     font-size: 2rem;
-    font-family: Georgia, serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .stat small {
@@ -214,9 +216,6 @@ a.volver:hover {
     color: var(--rojo);
 }
 
-.exito strong {
-    color: var(--azul);
-}
 
 .tabla-scroll {
     overflow-x: auto;
@@ -598,4 +597,3 @@ select:focus {
 .orientacion input {
     margin-right: .3rem;
 }
-

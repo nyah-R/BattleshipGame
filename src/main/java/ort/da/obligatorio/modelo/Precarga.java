@@ -15,5 +15,7 @@ public class Precarga {
         fachada.agregarTipoTactica(FabricaTacticas.SECUENCIAL);
         fachada.agregarTipoTactica(FabricaTacticas.ESPIRAL);
         fachada.agregarTipoTactica(FabricaTacticas.CAZA_ATAQUE);
+
+        
     }
 }

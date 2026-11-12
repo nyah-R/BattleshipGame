@@ -23,6 +23,18 @@ public class Fachada {
         return sBatalla.getBatallas();
     }
 
+    public int batallasGanadas() {
+        return sBatalla.batallasGanadas();
+    }
+
+    public int batallasPerdidas() {
+        return sBatalla.batallasPerdidas();
+    }
+
+    public int exitoDeCampania() {
+        return sBatalla.exitoDeCampania();
+    }
+
     public ArrayList<TipoBarco> getTipoBarcos() {
         return sBatalla.getTipoBarcos();
     }
@@ -42,7 +54,5 @@ public class Fachada {
     public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades) {
         return sBatalla.crearBatalla(nom, tac, celdasH, celdasV, cantidades);
     }
-
-    
 
 }
