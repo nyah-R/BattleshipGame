@@ -1,27 +1,37 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.List;
+
 public abstract class Jugador {
 
-    private Oceano oceano;
+    protected Oceano oceano;
+    protected Flota flota;
+    private static final double MAX_DENSIDAD = 0.25;
 
-    public Jugador(Oceano oceano) {
-        this.oceano = oceano;
+    public Jugador(int celdasH, int celdasV, List<Integer> cantidadesBarcos, List<TipoBarco> tipoBarcos)
+            throws IngresoInvalidoException {
+        this.oceano = new Oceano(celdasH, celdasV);
+        this.flota = new Flota(cantidadesBarcos, tipoBarcos);
+        validarDensidad();
     }
 
-    public Oceano getOceano() {
-        return oceano;
+    private void validarDensidad() throws IngresoInvalidoException {
+        double densidad = (double) flota.cantCeldasFlota() / oceano.cantCeldasOceano();
+        if (densidad >= MAX_DENSIDAD) {
+            throw new IngresoInvalidoException("El tamaño de la flota supera el 25% del océano.");
+        }
     }
 
     public boolean perdio() {
-        return oceano.flotaHundida();
+        return flota.estaHundida();
     }
 
     public int cantCeldasSanas() {
-        return oceano.cantCeldasSanas();
+        return flota.cantCeldasSanas();
     }
 
     public int cantCeldasFlota() {
-        return oceano.cantCeldasFlota();
+        return flota.cantCeldasFlota();
     }
 
     public int getCantCeldasH() {
@@ -32,4 +42,13 @@ public abstract class Jugador {
         return oceano.getCantCeldasV();
     }
 
+    public void ubicarBarco(int fila, int columna, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        Barco barco = flota.obtenerSiguienteBarcoAUbicar();
+        oceano.ubicarBarco(fila, columna, barco, orientacion);
+    }
+
+    public List<Barco> getBarcosSinUbicar() {
+        return flota.getBarcosSinUbicar();
+    }
 }

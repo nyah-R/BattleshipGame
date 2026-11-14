@@ -24,34 +24,28 @@ public class Barco {
     }
 
     public boolean estaUbicado() {
-        return getTamanio() == celdas.size();
+        return !celdas.isEmpty();
+    }
+
+    public int cantCeldasIntactas() {
+        return getTamanio() - cantCeldasImpactadas();
+    }
+
+    private int cantCeldasImpactadas() {
+        int impactadas = 0;
+        for (Celda celda : celdas) {
+            if (celda.isDisparada()) {
+                impactadas++;
+            }
+        }
+        return impactadas;
     }
 
     public boolean estaHundido() {
         return estaUbicado() && cantCeldasIntactas() == 0;
     }
 
-    public int cantCeldasIntactas() {
-        int cant = 0;
-        for (Celda celda : celdas) {
-            if (!celda.fueDisparada()) {
-                cant++;
-            }
-        }
-        return cant;
-    }
-
-    protected void agregarCelda(Celda celda) throws IngresoInvalidoException {
-        if (celda == null) {
-            throw new IngresoInvalidoException("Debe seleccionar una celda valida");
-        }
-        if (celdas.size() >= getTamanio()) {
-            throw new IngresoInvalidoException("El barco ya alcanzó su capacidad máxima");
-        }
-        if (celdas.contains(celda)) {
-            throw new IngresoInvalidoException("El barco ya tiene una parte ubicada en esa celda.");
-        }
-        celda.ponerBarco(this);
+    protected void agregarCelda(Celda celda) {
         celdas.add(celda);
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.web.context.annotation.SessionScope;
 
 import ort.da.obligatorio.modelo.Batalla;
 import ort.da.obligatorio.modelo.Fachada;
+import ort.da.obligatorio.modelo.IngresoInvalidoException;
 import ort.da.obligatorio.modelo.TipoTactica;
 
 @SessionScope
@@ -31,13 +32,14 @@ public class PresentadorCrearBatalla {
     @PostMapping("/crearBatalla")
     public Commands crearBatalla(@RequestParam String nombre, @RequestParam int posTipoTactica,
             @RequestParam int cantFila, @RequestParam int cantCol,
-            @RequestParam List<Integer> cantBarcos) {
+            @RequestParam List<Integer> cantBarcos) throws IngresoInvalidoException {
         TipoTactica tipoTactica = null;
         if (posTipoTactica >= 0) {
             tipoTactica = fachada.getTipoTacticas().get(posTipoTactica);
         }
         Batalla b = fachada.crearBatalla(nombre, tipoTactica, cantCol, cantFila, cantBarcos);
         return Commands.create(batallaExitosa(b.getNombreBatalla()));
+
     }
 
     // COMANDOS
@@ -56,4 +58,7 @@ public class PresentadorCrearBatalla {
         return new Command("tiposBarcos", TipoBarcoDTO.listaDTOs(fachada.getTipoBarcos()));
     }
 
+    private Command mensaje(String texto) {
+        return new Command("mensaje", texto);
+    }
 }

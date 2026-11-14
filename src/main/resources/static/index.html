@@ -59,6 +59,13 @@
         const tBodyBatallas = document.getElementById('tablaBatallas');
         const detalleExito = document.getElementById('detalleExito');
 
+        View.handler('entrarPreparacion', () => {
+            window.location.href = '/desplegarFlota.html';
+        });
+
+        View.handler('entrarCombate', () => {
+            window.location.href = '/prepararBatalla.html';
+        });
 
         View.handler('estadisticas', (e) => {
             totalGanadas.textContent = e.batallasGanadas;
@@ -84,7 +91,9 @@
             });
         });
 
-        //
+        document.getElementById('btnNueva').addEventListener('click', () => {
+            window.location.href = '/prepararBatalla.html';
+        });
 
         tBodyBatallas.addEventListener('click', (event) => {
             const boton = event.target.closest('.btnEntrar');

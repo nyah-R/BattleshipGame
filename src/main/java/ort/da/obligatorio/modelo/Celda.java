@@ -26,7 +26,7 @@ public class Celda {
         return barco;
     }
 
-    public boolean fueDisparada() {
+    public boolean isDisparada() {
         return disparada;
     }
 
@@ -35,7 +35,7 @@ public class Celda {
     }
 
     public void disparar() throws IngresoInvalidoException {
-        if (fueDisparada()) {
+        if (isDisparada()) {
             throw new IngresoInvalidoException("La celda ya fue disparada");
         }
         disparada = true;

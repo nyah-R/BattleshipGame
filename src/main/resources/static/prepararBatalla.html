@@ -113,7 +113,7 @@
             tablaFlota.innerHTML = '';
             const iconos = ['🚢', '⚓', '🛳️', '🛥️', '🚤'];
             barcos.forEach((barco, indice) => {
-                tabla.innerHTML += `
+                tablaFlota.innerHTML += `
                 <tr>
                     <td>
                         <div class="tipo-barco">
@@ -127,9 +127,10 @@
         });
 
 
-        View.handler('batallaExitosa', (nombreBatalla) => {
+        View.handler('batallaExitosa', () => {
             window.location.href = '/desplegarFlota.html';
         });
+
 
         CommandDispatcher.startView(View);
 
@@ -138,10 +139,16 @@
         // le paso el nombre del tipoBarco y la cantidad que se seleccionó
         formPreparar.addEventListener('submit', (e) => {
             e.preventDefault();
-
-
+            const datos = {
+                nombre: nombre.value,
+                posTipoTactica: document.getElementById('posTipoTactica').value,
+                cantCol: document.getElementById('ancho').value,
+                cantFila: document.getElementById('alto').value,
+                cantBarcos: Array.from(document.getElementsByName('cantBarcos')).map(i => i.value)
+            };
             CommandDispatcher.submit('/nuevaBatalla/crearBatalla', datos);
         });
+
 
 
     </script>

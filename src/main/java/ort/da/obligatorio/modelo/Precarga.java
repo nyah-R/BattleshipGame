@@ -1,8 +1,10 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.Arrays;
+
 public class Precarga {
 
-    public static void cargar() {
+    public static void cargar() throws IngresoInvalidoException {
 
         Fachada fachada = Fachada.getInstancia();
 
@@ -16,6 +18,7 @@ public class Precarga {
         fachada.agregarTipoTactica(FabricaTacticas.ESPIRAL);
         fachada.agregarTipoTactica(FabricaTacticas.CAZA_ATAQUE);
 
-        
+        TipoTactica secuencial = fachada.getTipoTacticas().get(0);
+        fachada.crearBatalla("Bahía del Trueno", secuencial, 10, 10, Arrays.asList(1, 2, 0, 1, 0));
     }
 }

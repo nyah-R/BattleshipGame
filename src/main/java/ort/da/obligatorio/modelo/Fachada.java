@@ -51,8 +51,13 @@ public class Fachada {
         sBatalla.agregarTipoBarco(nombre, tamanio);
     }
 
-    public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades) {
+    public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades)
+            throws IngresoInvalidoException {
         return sBatalla.crearBatalla(nom, tac, celdasH, celdasV, cantidades);
+    }
+
+    public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
+        return sBatalla.buscarBatalla(nombre);
     }
 
 }

@@ -5,7 +5,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpSession;
+import ort.da.obligatorio.modelo.Batalla;
 import ort.da.obligatorio.modelo.Fachada;
+import ort.da.obligatorio.modelo.IngresoInvalidoException;
 
 @RestController
 @RequestMapping("/salaOperaciones")
@@ -23,9 +26,14 @@ public class PresentadorSalaOperaciones {
     }
 
     @PostMapping("/entrar")
-    public Commands entrarBatalla(@RequestParam String nombre) {
-        // dependiendo el estado de la batalla, voy a preparacion o al combate
-        return null;
+    public Commands entrarBatalla(HttpSession sesionHttp, @RequestParam String nombre)
+            throws IngresoInvalidoException {
+        Batalla b = fachada.buscarBatalla(nombre);
+        sesionHttp.setAttribute("batalla", b);
+        if (b.estaEnPreparacion()) {
+            return Commands.create(new Command("entrarPreparacion", ""));
+        }
+        return Commands.create(new Command("entrarCombate", ""));
     }
 
     // COMANDOS

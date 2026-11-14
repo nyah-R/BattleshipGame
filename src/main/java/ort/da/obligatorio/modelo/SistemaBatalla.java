@@ -41,12 +41,23 @@ public class SistemaBatalla {
         return contador;
     }
 
+    public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
+        for (Batalla b : batallas) {
+            if (b.tieneNombre(nombre)) {
+                return b;
+            }
+        }
+        throw new IngresoInvalidoException("No existe la batalla " + nombre);
+    }
+
+    // --------------------------------------------------------------------------------------
+
     // no double segun ejemplo en letra (12 batallas / 19)
     public int exitoDeCampania() {
         if (batallas.size() == 0) {
             return 0;
         }
-        return (batallasGanadas() / batallas.size()) * 100;
+        return batallasGanadas() * 100 / batallas.size();
     }
 
     public void agregarTipoBarco(String nombre, int tamanio) {
@@ -58,11 +69,30 @@ public class SistemaBatalla {
     }
 
     public Batalla crearBatalla(String nombre, TipoTactica tactica, int celdasH, int celdasV,
-            List<Integer> cantidades) {
-        // Batalla batalla = new Batalla();
-        // creo una batalla, la valido ( por si no tiene nombre se le asigna)
-        // chequeo que no este repetido el nombre?
+            List<Integer> cantidades) throws IngresoInvalidoException {
 
-        return null;
+        boolean sinNombre = (nombre == null || nombre.isBlank());
+        if (sinNombre) {
+            do {
+                nombre = Batalla.asignarNombre();
+            } while (nombreRepetido(nombre));
+        } else if (nombreRepetido(nombre)) {
+            throw new IngresoInvalidoException(
+                    "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
+        }
+
+        Batalla b = new Batalla(nombre, tactica, celdasH, celdasV, cantidades, tipoBarcos);
+        batallas.add(b);
+        return b;
+
     }
+
+    private boolean nombreRepetido(String nombre) {
+        for (Batalla b : batallas) {
+            if (b.tieneNombre(nombre))
+                return true;
+        }
+        return false;
+    }
+
 }
