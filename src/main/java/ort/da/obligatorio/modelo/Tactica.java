@@ -8,11 +8,9 @@ public abstract class Tactica {
         this.tipoTactica = tipoTactica;
     }
 
-
     public TipoTactica getTipoTactica() {
         return tipoTactica;
     }
 
-    // public abstract void validarTactica() throws IngresoInvalidoException; //cheuqear nombre
-
+    public abstract Celda proximoDisparo(Oceano oponente) throws IngresoInvalidoException;
 }

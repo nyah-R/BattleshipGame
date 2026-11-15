@@ -73,7 +73,7 @@ public class Oceano {
         return matriz[estaFila][estaColumna];
     }
 
-    // celdas donde iria el barco 
+    // celdas donde iria el barco
     private List<Celda> obtenerCeldas(int fila, int columna, Barco barco, Orientacion o)
             throws IngresoInvalidoException {
         List<Celda> celdas = new ArrayList<>();
@@ -120,6 +120,15 @@ public class Oceano {
             }
         }
         return false;
+    }
+
+    // ---------------- Disparar ------------
+
+    public Celda disparar(int fila, int col) throws IngresoInvalidoException {
+        Celda c = getCelda(fila, col);
+        c.disparar();
+        return c;
+
     }
 
 }

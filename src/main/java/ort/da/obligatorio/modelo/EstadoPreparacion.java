@@ -24,4 +24,11 @@ public class EstadoPreparacion extends EstadoBatalla {
     public boolean estaEnPreparacion() {
         return true;
     }
+
+
+    @Override
+    public void librarBatalla() throws IngresoInvalidoException {
+        getBatalla().iniciarCombate();
+    }
+
 }

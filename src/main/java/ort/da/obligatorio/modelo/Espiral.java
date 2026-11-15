@@ -7,4 +7,10 @@ public class Espiral extends Tactica {
 
     }
 
+    @Override
+    public Celda proximoDisparo(Oceano oponente) throws IngresoInvalidoException {
+        // todavia falta implementar
+        return null;
+    }
+
 }

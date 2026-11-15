@@ -9,10 +9,12 @@ import jakarta.servlet.http.HttpSession;
 import ort.da.obligatorio.modelo.Batalla;
 import ort.da.obligatorio.modelo.Fachada;
 import ort.da.obligatorio.modelo.IngresoInvalidoException;
+import ort.da.obligatorio.observador.Observable;
+import ort.da.obligatorio.observador.Observador;
 
 @RestController
 @RequestMapping("/salaOperaciones")
-public class PresentadorSalaOperaciones {
+public class PresentadorSalaOperaciones implements Observador {
 
     private Fachada fachada;
 
@@ -22,6 +24,7 @@ public class PresentadorSalaOperaciones {
 
     @PostMapping("/iniciarCU")
     public Commands iniciarCU() {
+        // falta agregarlo como observador .agregarObservador(this);
         return Commands.create(estadisticas(), batallas());
     }
 
@@ -46,6 +49,11 @@ public class PresentadorSalaOperaciones {
 
     private Command batallas() {
         return new Command("batallas", BatallaDTO.listaDTOs(fachada.getBatallas()));
+    }
+
+    @Override
+    public void actualizar(Object evento, Observable origen) {
+        // por implementar
     }
 
 }

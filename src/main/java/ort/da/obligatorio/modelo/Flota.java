@@ -57,7 +57,7 @@ public class Flota {
     // ---------- Consultas ----------
 
     public List<Barco> getBarcosHundidos() {
-        return barcosHundidos;
+        return new ArrayList<>(barcosHundidos);
     }
 
     public int cantCeldasFlota() {
@@ -115,9 +115,9 @@ public class Flota {
         return sinUbicar;
     }
 
-    // aun falta, hay que ver cuando agregoBarcoHundido
     protected void agregarBarcoHundido(Barco b) {
-        barcosHundidos.add(b);
+        if (!barcosHundidos.contains(b)) {
+            barcosHundidos.add(b);
+        }
     }
-
 }

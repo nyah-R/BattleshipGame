@@ -83,6 +83,7 @@ public class SistemaBatalla {
 
         Batalla b = new Batalla(nombre, tactica, celdasH, celdasV, cantidades, tipoBarcos);
         batallas.add(b);
+        Fachada.getInstancia().notificar(Fachada.Eventos.cambioListaBatallas);
         return b;
 
     }

@@ -23,4 +23,10 @@ public class EstadoFinalizada extends EstadoBatalla {
         return "Perdida";
     }
 
+
+    @Override
+    public void librarBatalla() {
+        // no hace nada intencionalmente
+    }
+
 }

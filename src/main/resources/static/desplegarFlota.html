@@ -53,6 +53,9 @@
         import CommandDispatcher from '/CommandDispatcher.js';
         import BattleShipBoard from "./BattleShipBoard.js";
 
+        const btnLibrar = document.getElementById('btnLibrar');
+        const btnVolver = document.getElementById('btnVolver');
+
         const view = CommandDispatcher.registerView('desplegarFlota', {
             urlInicio: '/desplegarFlota/inicializarVista',
             onError: () => mostrarMensaje('Error de comunicación con el servidor'),
@@ -79,14 +82,13 @@
             window.location.href = '/';
         });
 
-        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/');
+        btnVolver.addEventListener('click', () => document.location.href = '/');
+        btnLibrar.addEventListener('click', () => document.location.href = '/combate.html');
 
         const board = new BattleShipBoard(
             document.getElementById("tablero"),
             CommandDispatcher, { tamanoFuente: 14, tamanoIcono: 25 }
         );
-
-
 
         document.querySelectorAll('input[name="orientacion"]').forEach(radio =>
             radio.addEventListener('change', () =>

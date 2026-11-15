@@ -28,4 +28,13 @@ public abstract class EstadoBatalla {
     public boolean estaEnPreparacion() {
         return false;
     }
+
+    public void disparar(int fila, int col) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla no está en combate");
+    }
+
+    // lo sobreescibre EstadoCombate
+    public void librarBatalla() throws IngresoInvalidoException {
+
+    }
 }

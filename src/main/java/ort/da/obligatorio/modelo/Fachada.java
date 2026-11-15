@@ -3,13 +3,18 @@ package ort.da.obligatorio.modelo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Fachada {
+import ort.da.obligatorio.observador.Observable;
+
+public class Fachada extends Observable {
+
+    public enum Eventos {
+        cambioListaBatallas
+    }
 
     private static Fachada instancia;
     private SistemaBatalla sBatalla = new SistemaBatalla();
 
     private Fachada() {
-        // constructor privado
     }
 
     public static synchronized Fachada getInstancia() {

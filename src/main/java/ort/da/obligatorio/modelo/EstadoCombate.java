@@ -11,4 +11,13 @@ public class EstadoCombate extends EstadoBatalla {
         return null; // sin ganador mientras la batalla no finalizó
     }
 
+    @Override
+    public void disparar(int fila, int col) throws IngresoInvalidoException {
+        getBatalla().ejecutarRonda(fila, col);
+    }
+
+    @Override
+    public void librarBatalla() {
+        // no hace nada intencionalmente
+    }
 }

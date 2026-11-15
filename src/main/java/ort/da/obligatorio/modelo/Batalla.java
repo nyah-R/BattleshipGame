@@ -2,7 +2,15 @@ package ort.da.obligatorio.modelo;
 
 import java.util.List;
 
-public class Batalla {
+import ort.da.obligatorio.observador.Observable;
+
+public class Batalla extends Observable {
+
+    public enum Eventos {
+        cambioFlotaPropia,
+        cambioEstado,
+        cambioRonda
+    }
 
     private String nombreBatalla;
     private JugadorHumano jugadorHumano;
@@ -64,10 +72,6 @@ public class Batalla {
         return jugadorMaquina.cantCeldasFlota();
     }
 
-    protected void cambiarEstado(EstadoBatalla estado) {
-        this.estado = estado;
-    }
-
     public Jugador getGanador() {
         return estado.getGanador();
     }
@@ -79,6 +83,12 @@ public class Batalla {
     public boolean esPerdida() {
         return getGanador() == jugadorMaquina;
     }
+
+    protected void cambiarEstado(EstadoBatalla estado) {
+        this.estado = estado;
+    }
+
+    // ------------ asignación de nombre y chequeo ---------------
 
     public boolean tieneNombre(String nombre) {
         return nombreBatalla.equals(nombre);
@@ -94,6 +104,8 @@ public class Batalla {
         return nombre;
     }
 
+    // -------------------------------------------------------------
+
     public void ubicarBarco(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         estado.ubicarBarco(fila, columna, orientacion);
@@ -102,6 +114,8 @@ public class Batalla {
     protected void ubicarBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         jugadorHumano.ubicarBarco(fila, columna, orientacion);
+        notificar(Eventos.cambioFlotaPropia);
+        avisarSala();
     }
 
     public boolean estaEnPreparacion() {
@@ -111,4 +125,50 @@ public class Batalla {
     public List<Barco> getBarcosSinUbicar() {
         return jugadorHumano.getBarcosSinUbicar();
     }
+
+    // para que no choquen 2 disparos casi a la vez
+    public synchronized void disparar(int fila, int col) throws IngresoInvalidoException {
+        estado.disparar(fila, col);
+    }
+
+    protected void ejecutarRonda(int fila, int col) throws IngresoInvalidoException {
+        jugadorHumano.apuntar(fila, col);
+        jugadorHumano.dispararA(jugadorMaquina);
+        if (jugadorMaquina.perdio()) {
+            finalizar();
+        } else {
+            jugadorMaquina.dispararA(jugadorHumano);
+            if (jugadorHumano.perdio()) {
+                finalizar();
+            } else {
+                numeroRonda++;
+            }
+        }
+        notificar(Eventos.cambioRonda);
+        avisarSala();
+    }
+
+    private void avisarSala() {
+        Fachada.getInstancia().notificar(Fachada.Eventos.cambioListaBatallas);
+    }
+
+    private void finalizar() {
+        cambiarEstado(new EstadoFinalizada(this));
+        notificar(Eventos.cambioEstado);
+    }
+
+    public void librarBatalla() throws IngresoInvalidoException {
+        estado.librarBatalla();
+    }
+
+    protected void iniciarCombate() throws IngresoInvalidoException {
+        if (!jugadorHumano.barcosPosicionados()) {
+            throw new IngresoInvalidoException("Debe posicionar todos sus barcos primero");
+        }
+        jugadorMaquina.ubicarFlotaAleatoria();
+        cambiarEstado(new EstadoCombate(this));
+        notificar(Eventos.cambioEstado);
+        avisarSala();
+    }
+
 }

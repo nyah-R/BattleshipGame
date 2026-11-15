@@ -597,3 +597,8 @@ select:focus {
 .orientacion input {
     margin-right: .3rem;
 }
+
+thead th,
+tbody td {
+    text-align: center;
+}

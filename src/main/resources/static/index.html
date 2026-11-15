@@ -64,7 +64,7 @@
         });
 
         View.handler('entrarCombate', () => {
-            window.location.href = '/prepararBatalla.html';
+            window.location.href = '/combate.html';
         });
 
         View.handler('estadisticas', (e) => {
@@ -75,6 +75,7 @@
 
         });
 
+
         View.handler('batallas', (batallas) => {
             tBodyBatallas.innerHTML = '';
             batallas.forEach(batalla => {
@@ -82,14 +83,22 @@
                 fila.innerHTML = `
                     <td>${batalla.nombre}</td>
                     <td>${batalla.dimensiones}</td>
-                    <td>${batalla.estado}</td>
+                    <td><span class="badge ${clasesEstado[batalla.estado]}">${batalla.estado}</span></td>
                     <td>${batalla.integridadFlotaPropia}</td>
                     <td>${batalla.integridadFlotaEnemiga}</td>
-                    <td> <button class="btnEntrar" data-nombre="${batalla.nombre}"> Entrar > </button></td>
+                    <td><button class="btn chico btnEntrar" data-nombre="${batalla.nombre}">Entrar</button></td>
                 `;
                 tBodyBatallas.appendChild(fila);
             });
         });
+
+        // Para mostrar el estado con css
+        const clasesEstado = {
+            'En preparación': 'en-preparacion',
+            'En combate': 'en-combate',
+            'Ganada': 'ganada',
+            'Perdida': 'perdida'
+        };
 
         document.getElementById('btnNueva').addEventListener('click', () => {
             window.location.href = '/prepararBatalla.html';
