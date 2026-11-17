@@ -31,6 +31,7 @@ public class Barco {
         return getTamanio() - cantCeldasImpactadas();
     }
 
+    // celdas del barco
     private int cantCeldasImpactadas() {
         int impactadas = 0;
         for (Celda celda : celdas) {

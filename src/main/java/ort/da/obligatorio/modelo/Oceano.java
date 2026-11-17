@@ -19,6 +19,10 @@ public class Oceano {
         crearMatriz();
     }
 
+    public Celda[][] getMatriz() {
+        return matriz;
+    }
+
     public int getCantCeldasH() {
         return cantCeldasH;
     }
@@ -29,6 +33,18 @@ public class Oceano {
 
     public int cantCeldasOceano() {
         return cantCeldasH * cantCeldasV;
+    }
+
+    public List<Celda> getCeldas(SituacionCelda situacion) {
+        List<Celda> celdas = new ArrayList<>();
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                if (matriz[i][j].getSituacion() == situacion) {
+                    celdas.add(matriz[i][j]);
+                }
+            }
+        }
+        return celdas;
     }
 
     // ---------Logica de validar creacion oceano + creacion -----------
@@ -61,7 +77,6 @@ public class Oceano {
         return fila >= 0 && fila < cantCeldasV && columna >= 0 && columna < cantCeldasH;
     }
 
-    // (por separado ya que se usa en varios metodos)
     private void validarCoordenadas(int fila, int columna) throws IngresoInvalidoException {
         if (!estaEnTablero(fila, columna)) {
             throw new IngresoInvalidoException("La posición del barco queda fuera del océano.");

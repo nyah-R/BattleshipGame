@@ -7,7 +7,7 @@ public class Secuencial extends Tactica {
 
     }
 
-    // no guarda la celda anterior porque pregunta si esta disparada
+    // no guarda la celda anterior, en cambio pregunta si esta disparada
     @Override
     public Celda proximoDisparo(Oceano oponente) throws IngresoInvalidoException {
         for (int f = 0; f < oponente.getCantCeldasV(); f++) {

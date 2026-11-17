@@ -383,29 +383,6 @@ select:focus {
     justify-content: flex-start;
 }
 
-.titulo-batalla {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .5rem 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.titulo-batalla h2 {
-    margin: 0;
-    font-size: 1.8rem;
-}
-
-.titulo-batalla span {
-    font-size: 1.1rem;
-}
-
-.titulo-batalla strong:empty {
-    display: none;
-}
-
-
-
 .juego.con-lateral {
     grid-template-columns: minmax(0, 1fr) 260px;
 }
@@ -453,9 +430,7 @@ select:focus {
     font-size: .9rem;
 }
 
-#listaBarcos li {
-    padding: .25rem .3rem;
-}
+
 
 .orientacion {
     margin-bottom: .8rem;
@@ -601,4 +576,171 @@ select:focus {
 thead th,
 tbody td {
     text-align: center;
+}
+
+/* ENCABEZADO DE BATALLA */
+
+.titulo-batalla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 2px solid var(--papel-2);
+    padding-bottom: .7rem;
+    margin-bottom: .8rem;
+}
+
+
+.datos-batalla {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.datos-batalla h2 {
+    margin: 0;
+}
+
+.ronda {
+    color: var(--tinta-2);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ESTADO DE BATALLA */
+
+.estado-batalla {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .4rem .8rem;
+    border-left: 3px solid;
+    background: var(--papel-2);
+    border-radius: 4px;
+    min-width: 180px;
+}
+
+.estado-icono {
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 30px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.estado-info {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.estado-info small {
+    color: var(--tinta-2);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.estado-info strong {
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+/* COLORES POR ESTADO */
+
+.estado-batalla.en-preparacion {
+    border-left-color: #71879a;
+}
+
+.estado-batalla.en-preparacion .estado-icono,
+.estado-batalla.en-preparacion strong {
+    color: #526b7e;
+}
+
+.estado-batalla.en-combate {
+    border-left-color: #c09332;
+}
+
+.estado-batalla.en-combate .estado-icono,
+.estado-batalla.en-combate strong {
+    color: #8a6418;
+}
+
+.estado-batalla.ganada {
+    border-left-color: var(--verde);
+}
+
+.estado-batalla.ganada .estado-icono,
+.estado-batalla.ganada strong {
+    color: var(--verde);
+}
+
+.estado-batalla.perdida {
+    border-left-color: var(--rojo);
+}
+
+.estado-batalla.perdida .estado-icono,
+.estado-batalla.perdida strong {
+    color: var(--rojo);
+}
+
+@media (max-width: 600px) {
+    .estado-batalla {
+        align-self: flex-start;
+    }
+}
+
+.lateral .titulo-flota {
+    margin: 0 0 .7rem;
+    padding-bottom: .65rem;
+    border-bottom: 2px solid var(--papel-2);
+    color: var(--mar);
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+}
+
+.lateral #listaBarcos {
+    list-style: none;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.lateral #listaBarcos li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0;
+    padding: .65rem .7rem;
+    background: #f1ecdf;
+    border: 1px solid #e4ddca;
+    border-left: 3px solid var(--borde);
+    border-radius: 4px;
+    color: var(--tinta);
+    transition: background .2s, border-color .2s;
+}
+
+.numero-barco {
+    color: var(--azul);
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    min-width: 22px;
+}
+
+.nombre-barco {
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.lateral #listaBarcos li.seleccionado {
+    background: #dcebf8;
+    border-color: #b8d0e5;
+    border-left: 4px solid var(--azul);
 }

@@ -23,8 +23,14 @@ public class Flota {
     private void validarCantidades(List<Integer> cantidades, List<TipoBarco> tipos)
             throws IngresoInvalidoException {
         int total = 0;
+        if (cantidades == null || cantidades.size() != tipos.size()) {
+            throw new IngresoInvalidoException("Las cantidades de barcos son inválidas");
+        }
         for (int i = 0; i < tipos.size(); i++) {
-            int cant = cantidades.get(i);
+            Integer cant = cantidades.get(i);
+            if (cant == null) {
+                throw new IngresoInvalidoException("Debe ingresar una cantidad para cada tipo de barco");
+            }
             if (cant < MIN_POR_TIPO || cant > MAX_POR_TIPO) {
                 throw new IngresoInvalidoException("La cantidad de " + tipos.get(i).getNombre()
                         + " debe estar entre " + MIN_POR_TIPO + " y " + MAX_POR_TIPO
@@ -45,7 +51,7 @@ public class Flota {
         }
     }
 
-    // Regla del CU02: se despliega de mayor a menor tamaño
+    // se despliega de mayor a menor tamaño
     private void insertarOrdenado(Barco nuevo) {
         int pos = 0;
         while (pos < barcos.size() && barcos.get(pos).getTamanio() >= nuevo.getTamanio()) {

@@ -13,11 +13,11 @@ public class EstadoCombate extends EstadoBatalla {
 
     @Override
     public void disparar(int fila, int col) throws IngresoInvalidoException {
-        getBatalla().ejecutarRonda(fila, col);
+        getBatalla().ejecutarDisparos(fila, col);
     }
 
     @Override
-    public void librarBatalla() {
-        // no hace nada intencionalmente
+    public void librarBatalla() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Ya esta en combate");
     }
 }

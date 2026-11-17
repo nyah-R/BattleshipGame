@@ -23,6 +23,10 @@ public abstract class Jugador {
         }
     }
 
+    public Flota getFlota() {
+        return flota;
+    }
+
     public Oceano getOceano() {
         return oceano;
     }
@@ -31,34 +35,14 @@ public abstract class Jugador {
         return flota.estaHundida();
     }
 
-    public int cantCeldasSanas() {
-        return flota.cantCeldasSanas();
-    }
-
-    public int cantCeldasFlota() {
-        return flota.cantCeldasFlota();
-    }
-
     public boolean barcosPosicionados() {
         return flota.barcosPosicionados();
-    }
-
-    public int getCantCeldasH() {
-        return oceano.getCantCeldasH();
-    }
-
-    public int getCantCeldasV() {
-        return oceano.getCantCeldasV();
     }
 
     public void ubicarBarco(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         Barco barco = flota.obtenerSiguienteBarcoAUbicar();
         oceano.ubicarBarco(fila, columna, barco, orientacion);
-    }
-
-    public List<Barco> getBarcosSinUbicar() {
-        return flota.getBarcosSinUbicar();
     }
 
     public void recibirDisparo(int fila, int col) throws IngresoInvalidoException {
@@ -77,4 +61,5 @@ public abstract class Jugador {
     }
 
     protected abstract Celda proximoDisparo(Oceano oceanoEnemigo) throws IngresoInvalidoException;
+
 }

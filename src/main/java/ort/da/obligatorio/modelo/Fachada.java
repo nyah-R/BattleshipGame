@@ -8,7 +8,7 @@ import ort.da.obligatorio.observador.Observable;
 public class Fachada extends Observable {
 
     public enum Eventos {
-        cambioListaBatallas
+        cambioListaBatallasSistema
     }
 
     private static Fachada instancia;
@@ -64,5 +64,7 @@ public class Fachada extends Observable {
     public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
         return sBatalla.buscarBatalla(nombre);
     }
+
+    
 
 }

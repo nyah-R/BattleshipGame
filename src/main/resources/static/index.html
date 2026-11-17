@@ -46,9 +46,11 @@
     <script type="module">
 
         import CommandDispatcher from '/CommandDispatcher.js';
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
 
         const View = CommandDispatcher.registerView('salaOperaciones', {
             urlInicio: '/salaOperaciones/iniciarCU',
+            urlCierre: '/salaOperaciones/finalizarCU',
             onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
             onException: (msg) => mostrarMensaje(msg)
         });
@@ -75,7 +77,6 @@
 
         });
 
-
         View.handler('batallas', (batallas) => {
             tBodyBatallas.innerHTML = '';
             batallas.forEach(batalla => {
@@ -91,6 +92,8 @@
                 tBodyBatallas.appendChild(fila);
             });
         });
+
+        CommandDispatcher.startView(View);
 
         // Para mostrar el estado con css
         const clasesEstado = {
@@ -114,8 +117,11 @@
             }
         });
 
-
-        CommandDispatcher.startView(View);
+        // Conectar SSE
+        const sseConnection = new SSECommandDispatcher(
+            '/sse/registrarSSE',
+            CommandDispatcher
+        );
 
     </script>
     <script src="utilesVista.js"></script>

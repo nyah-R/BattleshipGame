@@ -52,7 +52,6 @@ public class SistemaBatalla {
 
     // --------------------------------------------------------------------------------------
 
-    // no double segun ejemplo en letra (12 batallas / 19)
     public int exitoDeCampania() {
         if (batallas.size() == 0) {
             return 0;
@@ -70,7 +69,6 @@ public class SistemaBatalla {
 
     public Batalla crearBatalla(String nombre, TipoTactica tactica, int celdasH, int celdasV,
             List<Integer> cantidades) throws IngresoInvalidoException {
-
         boolean sinNombre = (nombre == null || nombre.isBlank());
         if (sinNombre) {
             do {
@@ -80,12 +78,10 @@ public class SistemaBatalla {
             throw new IngresoInvalidoException(
                     "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
         }
-
         Batalla b = new Batalla(nombre, tactica, celdasH, celdasV, cantidades, tipoBarcos);
         batallas.add(b);
-        Fachada.getInstancia().notificar(Fachada.Eventos.cambioListaBatallas);
+        Fachada.getInstancia().notificar(Fachada.Eventos.cambioListaBatallasSistema);
         return b;
-
     }
 
     private boolean nombreRepetido(String nombre) {

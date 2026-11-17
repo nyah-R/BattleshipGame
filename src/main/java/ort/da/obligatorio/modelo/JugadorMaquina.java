@@ -29,8 +29,8 @@ public class JugadorMaquina extends Jugador {
     }
 
     private void probarUbicarSiguienteBarco() {
-        int fila = aleatorio.nextInt(getCantCeldasV());
-        int columna = aleatorio.nextInt(getCantCeldasH());
+        int fila = aleatorio.nextInt(oceano.getCantCeldasV());
+        int columna = aleatorio.nextInt(oceano.getCantCeldasH());
         Orientacion orientacion = Orientacion.HORIZONTAL;
         if (aleatorio.nextBoolean()) {
             orientacion = Orientacion.VERTICAL;

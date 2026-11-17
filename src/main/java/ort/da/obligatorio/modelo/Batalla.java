@@ -7,9 +7,9 @@ import ort.da.obligatorio.observador.Observable;
 public class Batalla extends Observable {
 
     public enum Eventos {
-        cambioFlotaPropia,
+        cambioFlota,
         cambioEstado,
-        cambioRonda
+        disparoRealizado
     }
 
     private String nombreBatalla;
@@ -48,30 +48,6 @@ public class Batalla extends Observable {
         return estado.getNombre();
     }
 
-    public int getCantCeldasH() {
-        return jugadorHumano.getCantCeldasH();
-    }
-
-    public int getCantCeldasV() {
-        return jugadorHumano.getCantCeldasV();
-    }
-
-    public int cantCeldasSanasPropias() {
-        return jugadorHumano.cantCeldasSanas();
-    }
-
-    public int cantCeldasFlotaPropia() {
-        return jugadorHumano.cantCeldasFlota();
-    }
-
-    public int cantCeldasSanasEnemigas() {
-        return jugadorMaquina.cantCeldasSanas();
-    }
-
-    public int cantCeldasFlotaEnemiga() {
-        return jugadorMaquina.cantCeldasFlota();
-    }
-
     public Jugador getGanador() {
         return estado.getGanador();
     }
@@ -87,6 +63,7 @@ public class Batalla extends Observable {
     protected void cambiarEstado(EstadoBatalla estado) {
         this.estado = estado;
     }
+
 
     // ------------ asignación de nombre y chequeo ---------------
 
@@ -114,16 +91,11 @@ public class Batalla extends Observable {
     protected void ubicarBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         jugadorHumano.ubicarBarco(fila, columna, orientacion);
-        notificar(Eventos.cambioFlotaPropia);
-        avisarSala();
+        notificar(Eventos.cambioFlota);
     }
 
     public boolean estaEnPreparacion() {
         return estado.estaEnPreparacion();
-    }
-
-    public List<Barco> getBarcosSinUbicar() {
-        return jugadorHumano.getBarcosSinUbicar();
     }
 
     // para que no choquen 2 disparos casi a la vez
@@ -131,7 +103,7 @@ public class Batalla extends Observable {
         estado.disparar(fila, col);
     }
 
-    protected void ejecutarRonda(int fila, int col) throws IngresoInvalidoException {
+    protected void ejecutarDisparos(int fila, int col) throws IngresoInvalidoException {
         jugadorHumano.apuntar(fila, col);
         jugadorHumano.dispararA(jugadorMaquina);
         if (jugadorMaquina.perdio()) {
@@ -144,12 +116,7 @@ public class Batalla extends Observable {
                 numeroRonda++;
             }
         }
-        notificar(Eventos.cambioRonda);
-        avisarSala();
-    }
-
-    private void avisarSala() {
-        Fachada.getInstancia().notificar(Fachada.Eventos.cambioListaBatallas);
+        notificar(Eventos.disparoRealizado);
     }
 
     private void finalizar() {
@@ -168,7 +135,6 @@ public class Batalla extends Observable {
         jugadorMaquina.ubicarFlotaAleatoria();
         cambiarEstado(new EstadoCombate(this));
         notificar(Eventos.cambioEstado);
-        avisarSala();
     }
 
 }

@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.annotation.SessionScope;
 
 import jakarta.servlet.http.HttpSession;
 import ort.da.obligatorio.modelo.Batalla;
@@ -13,18 +14,21 @@ import ort.da.obligatorio.observador.Observable;
 import ort.da.obligatorio.observador.Observador;
 
 @RestController
+@SessionScope
 @RequestMapping("/salaOperaciones")
 public class PresentadorSalaOperaciones implements Observador {
 
     private Fachada fachada;
+    private ConexionNavegador conexionNavegador;
 
-    public PresentadorSalaOperaciones(Fachada fachada) {
+    public PresentadorSalaOperaciones(Fachada fachada, ConexionNavegador conexionNavegador) {
         this.fachada = fachada;
+        this.conexionNavegador = conexionNavegador;
     }
 
     @PostMapping("/iniciarCU")
     public Commands iniciarCU() {
-        // falta agregarlo como observador .agregarObservador(this);
+        fachada.agregarObservador(this);
         return Commands.create(estadisticas(), batallas());
     }
 
@@ -39,6 +43,11 @@ public class PresentadorSalaOperaciones implements Observador {
         return Commands.create(new Command("entrarCombate", ""));
     }
 
+    @PostMapping("/finalizarCU")
+    public void finalizarCU() {
+        fachada.quitarObservador(this);
+    }
+
     // COMANDOS
 
     private Command estadisticas() {
@@ -51,9 +60,13 @@ public class PresentadorSalaOperaciones implements Observador {
         return new Command("batallas", BatallaDTO.listaDTOs(fachada.getBatallas()));
     }
 
+    // OBSERVADOR
+
     @Override
     public void actualizar(Object evento, Observable origen) {
-        // por implementar
+        if (evento.equals(Fachada.Eventos.cambioListaBatallasSistema)) {
+            conexionNavegador.enviarJSON(Commands.create(batallas(), estadisticas()));
+        }
     }
 
 }

@@ -23,10 +23,9 @@ public class EstadoFinalizada extends EstadoBatalla {
         return "Perdida";
     }
 
-
     @Override
-    public void librarBatalla() {
-        // no hace nada intencionalmente
+    public void librarBatalla() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Ya esta Finalizada");
     }
 
 }

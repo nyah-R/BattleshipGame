@@ -15,11 +15,24 @@
         <div class="lema">CADA BATALLA<br>NOS ACERCA<br>A LA VICTORIA</div>
     </header>
     <main>
+
         <section class="panel">
             <div class="titulo-batalla">
-                <h2 id="lugar"></h2>
-                <span>Ronda #<strong id="ronda"></strong></span>
-                <span>Estado: <span id="estado" class="badge"></span></span>
+
+                <div class="datos-batalla">
+                    <h2 id="lugar"></h2>
+                    <span id="ronda" class="ronda"></span>
+                </div>
+
+
+                <div id="estado" class="estado-batalla">
+                    <span class="estado-icono">⚓</span>
+                    <div class="estado-info">
+                        <small>ESTADO</small>
+                        <strong class="texto-estado"></strong>
+                    </div>
+                </div>
+
             </div>
             <div class="juego">
                 <div id="tablero"></div>
@@ -32,24 +45,74 @@
         <p class="frase">Grandes mares forjan grandes estrategas.</p>
     </footer>
 
+    <script src="utilesVista.js"></script>
     <script type="module">
-        
+
         import CommandDispatcher from '/CommandDispatcher.js';
         import BattleShipBoard from "./BattleShipBoard.js";
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
+
+        const lugar = document.getElementById('lugar');
+        const ronda = document.getElementById('ronda');
+        const estadoB = document.getElementById('estado');
 
         const view = CommandDispatcher.registerView('combate', {
-            urlInicio: "/combate/inicializarVista"
-        });
+            urlInicio: "/combate/inicializarVista",
+            urlCierre: '/combate/finalizarCU',
+            onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
+            onException: (msg) => mostrarMensaje(msg)
 
+        });
 
         const board = new BattleShipBoard(
             document.getElementById("tablero"),
             CommandDispatcher, { tamanoFuente: 14, tamanoIcono: 25 }
         );
 
-        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/')
+        // solo para css
+
+        const clasesEstado = {
+            'En preparación': 'en-preparacion',
+            'En combate': 'en-combate',
+            'Ganada': 'ganada',
+            'Perdida': 'perdida'
+        };
+
+        const iconosEstado = {
+            'En preparación': '⚓',
+            'En combate': '⚔️',
+            'Ganada': '🏆',
+            'Perdida': '💥'
+        };
+
+        view.handler('nombre', (nombre) =>
+            lugar.textContent = nombre);
+
+        view.handler('ronda', (numero) =>
+            ronda.textContent = "Ronda #" + numero);
+
+        view.handler('estado', (estado) => {
+            estadoB.className = 'estado-batalla ' + clasesEstado[estado];
+            estadoB.querySelector('.texto-estado').textContent = estado;
+            estadoB.querySelector('.estado-icono').textContent = iconosEstado[estado];
+        });
+
+        view.handler('mostrarMensaje', (texto) => mostrarMensaje(texto));
+
+        view.handler('volver', (url) =>
+            document.location.href = url);
 
         CommandDispatcher.startView(view);
+
+        document.getElementById('btnVolver').addEventListener('click', () => {
+            document.location.href = '/';
+        });
+
+        // Conectar SSE
+        const sseConnection = new SSECommandDispatcher(
+            '/sse/registrarSSE',
+            CommandDispatcher
+        );
 
     </script>
 </body>

@@ -121,14 +121,14 @@
                         </div>
                     </td>
                     <td>${barco.tamanio}</td>
-                    <td><input type="number" name="cantBarcos" data-tipo="${barco.nombre}"  value="0"></td>
+                    <td><input type="number" name="cantBarcos" data-tipo="${barco.nombre}"></td>
                 </tr> `;
             });
         });
 
 
-        View.handler('batallaExitosa', () => {
-            window.location.href = '/desplegarFlota.html';
+        View.handler('batallaExitosa', (urlDestino) => {
+            window.location.href = urlDestino;
         });
 
 
@@ -147,8 +147,6 @@
             };
             CommandDispatcher.submit('/nuevaBatalla/crearBatalla', datos);
         });
-
-
 
     </script>
     <script src="utilesVista.js"></script>
