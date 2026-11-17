@@ -15,7 +15,6 @@ public class Flota {
     public Flota(List<Integer> cantidades, List<TipoBarco> tipos) throws IngresoInvalidoException {
         validarCantidades(cantidades, tipos);
         crearBarcos(cantidades, tipos);
-
     }
 
     // ---------- Creacion y validacion ----------
@@ -51,7 +50,7 @@ public class Flota {
         }
     }
 
-    // se despliega de mayor a menor tamaño
+    // mayor a menor tamaño
     private void insertarOrdenado(Barco nuevo) {
         int pos = 0;
         while (pos < barcos.size() && barcos.get(pos).getTamanio() >= nuevo.getTamanio()) {

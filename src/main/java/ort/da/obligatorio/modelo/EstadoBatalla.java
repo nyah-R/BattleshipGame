@@ -33,7 +33,6 @@ public abstract class EstadoBatalla {
         throw new IngresoInvalidoException("La batalla no está en combate");
     }
 
-    // lo sobreescibre EstadoCombate
     public void librarBatalla() throws IngresoInvalidoException {
 
     }

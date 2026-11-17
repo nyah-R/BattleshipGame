@@ -13,7 +13,6 @@ public class CazaAtaque extends Tactica {
     @Override
     public Celda proximoDisparo(Oceano oceano) throws IngresoInvalidoException {
 
-        Celda[][] matriz = oceano.getMatriz();
         int filas = oceano.getCantCeldasV();
         int columnas = oceano.getCantCeldasH();
         int[][] direcciones = { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } };
@@ -21,7 +20,7 @@ public class CazaAtaque extends Tactica {
         // Continuar en la dirección de impactos consecutivos
         for (int f = 0; f < filas; f++) {
             for (int c = 0; c < columnas; c++) {
-                Celda celda = matriz[f][c];
+                Celda celda = oceano.getCelda(f, c);
                 if (!impactoPendiente(celda))
                     continue;
 
@@ -30,13 +29,13 @@ public class CazaAtaque extends Tactica {
                     if (nf < 0 || nf >= filas || nc < 0 || nc >= columnas)
                         continue;
 
-                    Celda vecina = matriz[nf][nc];
+                    Celda vecina = oceano.getCelda(nf, nc);
                     if (impactoPendiente(vecina) && celda.getBarco() == vecina.getBarco()) {
-                        Celda siguiente = disponible(matriz, nf + dir[0], nc + dir[1]);
+                        Celda siguiente = disponible(oceano, nf + dir[0], nc + dir[1]);
                         if (siguiente != null)
                             return siguiente;
 
-                        siguiente = disponible(matriz, f - dir[0], c - dir[1]);
+                        siguiente = disponible(oceano, f - dir[0], c - dir[1]);
                         if (siguiente != null)
                             return siguiente;
                     }
@@ -47,11 +46,11 @@ public class CazaAtaque extends Tactica {
         // Investigar alrededor de los impactos pendientes
         for (int f = 0; f < filas; f++) {
             for (int c = 0; c < columnas; c++) {
-                if (!impactoPendiente(matriz[f][c]))
+                if (!impactoPendiente(oceano.getCelda(f, c)))
                     continue;
 
                 for (int[] dir : direcciones) {
-                    Celda siguiente = disponible(matriz, f + dir[0], c + dir[1]);
+                    Celda siguiente = disponible(oceano, f + dir[0], c + dir[1]);
                     if (siguiente != null)
                         return siguiente;
                 }
@@ -60,8 +59,9 @@ public class CazaAtaque extends Tactica {
 
         // Modo caza: elegir aleatoriamente
         List<Celda> disponibles = new ArrayList<>();
-        for (Celda[] fila : matriz) {
-            for (Celda celda : fila) {
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                Celda celda = oceano.getCelda(f, c);
                 if (!celda.isDisparada())
                     disponibles.add(celda);
             }
@@ -76,12 +76,13 @@ public class CazaAtaque extends Tactica {
         return celda.esImpacto() && !celda.getBarco().estaHundido();
     }
 
-    private Celda disponible(Celda[][] matriz, int fila, int columna) {
-        if (fila < 0 || fila >= matriz.length ||
-                columna < 0 || columna >= matriz[0].length)
+    private Celda disponible(Oceano oceano, int fila, int columna) throws IngresoInvalidoException {
+        if (!oceano.estaEnTablero(fila, columna))
             return null;
-
-        Celda celda = matriz[fila][columna];
-        return celda.isDisparada() ? null : celda;
+        Celda celda = oceano.getCelda(fila, columna);
+        if (celda.isDisparada())
+            return null;
+        return celda;
     }
+
 }

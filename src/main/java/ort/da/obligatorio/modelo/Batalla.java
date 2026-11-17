@@ -64,7 +64,6 @@ public class Batalla extends Observable {
         this.estado = estado;
     }
 
-
     // ------------ asignación de nombre y chequeo ---------------
 
     public boolean tieneNombre(String nombre) {
@@ -103,6 +102,7 @@ public class Batalla extends Observable {
         estado.disparar(fila, col);
     }
 
+    // la usa el estado
     protected void ejecutarDisparos(int fila, int col) throws IngresoInvalidoException {
         jugadorHumano.apuntar(fila, col);
         jugadorHumano.dispararA(jugadorMaquina);
