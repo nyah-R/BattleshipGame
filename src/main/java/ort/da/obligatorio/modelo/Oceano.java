@@ -19,10 +19,6 @@ public class Oceano {
         crearMatriz();
     }
 
-    public Celda[][] getMatriz() {
-        return matriz;
-    }
-
     public int getCantCeldasH() {
         return cantCeldasH;
     }
