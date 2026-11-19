@@ -26,7 +26,7 @@ public class SistemaBatalla {
     public int batallasGanadas() {
         int contador = 0;
         for (Batalla batalla : batallas) {
-            if (batalla.esGanada()) {
+            if (batalla.esGanadaMaquina()) {
                 contador++;
             }
         }
@@ -36,7 +36,7 @@ public class SistemaBatalla {
     public int batallasPerdidas() {
         int contador = 0;
         for (Batalla batalla : batallas) {
-            if (batalla.esPerdida()) {
+            if (batalla.esPerdidaMaquina()) {
                 contador++;
             }
         }
@@ -47,11 +47,7 @@ public class SistemaBatalla {
         if (batallas.size() == 0) {
             return 0;
         }
-        return batallasGanadas() * 100 / batallas.size();
-    }
-
-    public int totalBatallas() {
-        return batallas.size();
+        return batallasGanadas() * 100 / (batallasGanadas() + batallasPerdidas());
     }
     
     // --------------------- Agregar / crear -----------------------------------

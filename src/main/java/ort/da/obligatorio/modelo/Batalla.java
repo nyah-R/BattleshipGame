@@ -52,12 +52,12 @@ public class Batalla extends Observable {
         return estado.getGanador();
     }
 
-    public boolean esGanada() {
-        return getGanador() == jugadorHumano;
+    public boolean esGanadaMaquina() {
+        return getGanador() == jugadorMaquina;
     }
 
-    public boolean esPerdida() {
-        return getGanador() == jugadorMaquina;
+    public boolean esPerdidaMaquina() {
+        return getGanador() == jugadorHumano;
     }
 
     protected void cambiarEstado(EstadoBatalla estado) {

@@ -17,10 +17,10 @@ public class EstadoFinalizada extends EstadoBatalla {
 
     @Override
     public String getNombre() {
-        if (getBatalla().esGanada()) {
-            return "Ganada";
+        if (getBatalla().esPerdidaMaquina()) {
+            return "Perdida";
         }
-        return "Perdida";
+        return "Ganada";
     }
 
     @Override
@@ -30,7 +30,7 @@ public class EstadoFinalizada extends EstadoBatalla {
 
     @Override
     public boolean revelaFlotaEnemiga() {
-        return getBatalla().esPerdida();
+        return getBatalla().esGanadaMaquina();
     }
 
     @Override

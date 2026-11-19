@@ -5,13 +5,11 @@ public class EstadisticaDTO {
     private int batallasGanadas;
     private int batallasPerdidas;
     private int exitoDeCampania;
-    private int totalBatallas;
 
-    public EstadisticaDTO(int batallasGanadas, int batallasPerdidas, int exitoDeCampania, int totalBatallas) {
+    public EstadisticaDTO(int batallasGanadas, int batallasPerdidas, int exitoDeCampania) {
         this.batallasGanadas = batallasGanadas;
         this.batallasPerdidas = batallasPerdidas;
         this.exitoDeCampania = exitoDeCampania;
-        this.totalBatallas = totalBatallas;
     }
 
     public int getBatallasGanadas() {
@@ -26,8 +24,6 @@ public class EstadisticaDTO {
         return exitoDeCampania;
     }
 
-    public int getTotalBatallas() {
-        return totalBatallas;
-    }
+
 
 }
