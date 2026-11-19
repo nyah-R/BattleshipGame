@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ort.da.obligatorio.modelo.Batalla;
+import ort.da.obligatorio.modelo.Jugador;
 
 public class BatallaDTO {
 
@@ -15,10 +16,11 @@ public class BatallaDTO {
 
     public BatallaDTO(Batalla b) {
         this.nombre = b.getNombreBatalla();
-        this.dimensiones = b.getCantCeldasH() + " x " + b.getCantCeldasV();
+        this.dimensiones = b.getJugadorHumano().getOceano().getCantCeldasH() + " x "
+                + b.getJugadorHumano().getOceano().getCantCeldasV();
         this.estado = b.getNombreEstado();
-        this.integridadFlotaPropia = b.cantCeldasSanasPropias() + " / " + b.cantCeldasFlotaPropia();
-        this.integridadFlotaEnemiga = b.cantCeldasSanasEnemigas() + " / " + b.cantCeldasFlotaEnemiga();
+        this.integridadFlotaPropia = integridad(b.getJugadorHumano());
+        this.integridadFlotaEnemiga = integridad(b.getJugadorMaquina());
     }
 
     public String getNombre() {
@@ -39,6 +41,11 @@ public class BatallaDTO {
 
     public String getIntegridadFlotaEnemiga() {
         return integridadFlotaEnemiga;
+    }
+
+    private String integridad(Jugador jugador) {
+        return jugador.getFlota().cantCeldasSanas() + " / " + jugador.getFlota().cantCeldasFlota();
+
     }
 
     public static List<BatallaDTO> listaDTOs(ArrayList<Batalla> listaBatallas) {

@@ -26,7 +26,7 @@ public class Celda {
         return barco;
     }
 
-    public boolean fueDisparada() {
+    public boolean isDisparada() {
         return disparada;
     }
 
@@ -34,12 +34,33 @@ public class Celda {
         return barco != null;
     }
 
-    public void disparar() throws IngresoInvalidoException {
-        if (fueDisparada()) {
+    public boolean esImpacto() {
+        return isDisparada() && tieneBarco();
+    }
+
+    public boolean esAgua() {
+        return isDisparada() && !tieneBarco();
+    }
+
+    public boolean esBarcoSano() {
+        return !isDisparada() && tieneBarco();
+    }
+
+    public SituacionCelda getSituacion() {
+        if (esImpacto())
+            return SituacionCelda.IMPACTO;
+        if (esAgua())
+            return SituacionCelda.AGUA;
+        if (tieneBarco())
+            return SituacionCelda.BARCO_SANO;
+        return SituacionCelda.LIBRE;
+    }
+
+    public void recibirDisparo() throws IngresoInvalidoException {
+        if (isDisparada()) {
             throw new IngresoInvalidoException("La celda ya fue disparada");
         }
         disparada = true;
-
     }
 
     protected void ponerBarco(Barco b) throws IngresoInvalidoException {

@@ -1,25 +1,79 @@
 package ort.da.obligatorio.modelo;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Flota {
 
-    private ArrayList<Barco> barcos;
+    private ArrayList<Barco> barcos = new ArrayList<>();
     // Esta porque se necesita guardar el orden cronologico de las bajas
     private ArrayList<Barco> barcosHundidos = new ArrayList<>();
 
+    private static final int MIN_POR_TIPO = 0;
     private static final int MAX_POR_TIPO = 6;
 
-    public Flota(ArrayList<Barco> barcos) throws IngresoInvalidoException {
-        this.barcos = barcos;
-        validarFlota();
+    public Flota(List<Integer> cantidades, List<TipoBarco> tipos) throws IngresoInvalidoException {
+        validarCantidades(cantidades, tipos);
+        crearBarcos(cantidades, tipos);
     }
 
-    public ArrayList<Barco> getBarcosHundidos() {
-        return barcosHundidos;
+    // ---------- Creacion y validacion ----------
+
+    private void validarCantidades(List<Integer> cantidades, List<TipoBarco> tipos)
+            throws IngresoInvalidoException {
+        int total = 0;
+        if (cantidades == null || cantidades.size() != tipos.size()) {
+            throw new IngresoInvalidoException("Las cantidades de barcos son inválidas");
+        }
+        for (int i = 0; i < tipos.size(); i++) {
+            Integer cant = cantidades.get(i);
+            if (cant == null) {
+                cant = 0;
+                cantidades.set(i, 0);
+            }
+            if (cant < MIN_POR_TIPO || cant > MAX_POR_TIPO) {
+                throw new IngresoInvalidoException("La cantidad de " + tipos.get(i).getNombre()
+                        + " debe estar entre " + MIN_POR_TIPO + " y " + MAX_POR_TIPO
+                        + " (ingresó " + cant + ")");
+            }
+            total += cant;
+        }
+        if (total == 0) {
+            throw new IngresoInvalidoException("Debe ingresar al menos un barco");
+        }
     }
 
-    // Suma los tamaños de todos los barcos
+    private void crearBarcos(List<Integer> cantidades, List<TipoBarco> tipos) {
+        for (int i = 0; i < tipos.size(); i++) {
+            for (int j = 0; j < cantidades.get(i); j++) {
+                insertarOrdenado(new Barco(tipos.get(i)));
+            }
+        }
+    }
+
+    // mayor a menor tamaño
+    private void insertarOrdenado(Barco nuevo) {
+        int pos = 0;
+        while (pos < barcos.size() && barcos.get(pos).getTamanio() >= nuevo.getTamanio()) {
+            pos++;
+        }
+        barcos.add(pos, nuevo);
+    }
+
+    public void registrarHundimiento(Celda celda) {
+        if (!celda.tieneBarco())
+            return;
+        Barco barco = celda.getBarco();
+        if (barco.estaHundido())
+            agregarBarcoHundido(barco);
+    }
+
+    // ---------- Consultas ----------
+
+    public List<Barco> getBarcosHundidos() {
+        return new ArrayList<>(barcosHundidos);
+    }
+
     public int cantCeldasFlota() {
         int sumaCeldas = 0;
         for (Barco barco : barcos) {
@@ -36,33 +90,6 @@ public class Flota {
         return cant;
     }
 
-    public void validarFlota() throws IngresoInvalidoException {
-        if (barcos.isEmpty())
-            throw new IngresoInvalidoException("La flota debe contener al menos un barco.");
-        for (Barco b : barcos) {
-            if (cantidadPorTipo(b.getTipo()) > MAX_POR_TIPO) {
-                throw new IngresoInvalidoException(
-                        "No se pueden ingresar más de " + MAX_POR_TIPO + " unidades de " + b.getNombre());
-            }
-        }
-
-    }
-
-    private int cantidadPorTipo(TipoBarco tb) {
-        int cantPorTipo = 0;
-        for (Barco barco : barcos) {
-            if (barco.getTipo() == tb) {
-                cantPorTipo++;
-            }
-        }
-        return cantPorTipo;
-    }
-
-
-    private void agregarBarcoHundido(Barco b) {
-        barcosHundidos.add(b);
-    }
-
     public boolean estaHundida() {
         for (Barco barco : barcos) {
             if (!barco.estaHundido()) {
@@ -72,7 +99,6 @@ public class Flota {
         return true;
     }
 
-    // para saber si estan todos posicionados o falta alguno
     public boolean barcosPosicionados() {
         for (Barco barco : barcos) {
             if (!barco.estaUbicado()) {
@@ -82,5 +108,30 @@ public class Flota {
         return true;
     }
 
+    // ---------- Posicionamiento ----------
 
+    public Barco obtenerSiguienteBarcoAUbicar() throws IngresoInvalidoException {
+        for (Barco barco : barcos) {
+            if (!barco.estaUbicado()) {
+                return barco;
+            }
+        }
+        throw new IngresoInvalidoException("Ya se ubicaron todos los barcos de la flota");
+    }
+
+    public List<Barco> getBarcosSinUbicar() {
+        List<Barco> sinUbicar = new ArrayList<>();
+        for (Barco barco : barcos) {
+            if (!barco.estaUbicado()) {
+                sinUbicar.add(barco);
+            }
+        }
+        return sinUbicar;
+    }
+
+    protected void agregarBarcoHundido(Barco b) {
+        if (!barcosHundidos.contains(b)) {
+            barcosHundidos.add(b);
+        }
+    }
 }

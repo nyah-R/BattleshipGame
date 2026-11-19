@@ -21,12 +21,12 @@ public class Observable {
         List<Observador> copia = new ArrayList<>(observadores);
         for (Observador observador : copia) {
             try {
+                // (this = el que esta heredando este codigo)
                 observador.actualizar(evento, this);
             } catch (Exception e) {
                 System.err.println("Error al notificar evento: " + e.getMessage());
                 e.printStackTrace();
             }
-
         }
     }
 }

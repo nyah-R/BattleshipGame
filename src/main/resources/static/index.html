@@ -46,9 +46,11 @@
     <script type="module">
 
         import CommandDispatcher from '/CommandDispatcher.js';
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
 
         const View = CommandDispatcher.registerView('salaOperaciones', {
             urlInicio: '/salaOperaciones/iniciarCU',
+            urlCierre: '/salaOperaciones/finalizarCU',
             onError: (status, text) => mostrarMensaje('Error de comunicación con el servidor'),
             onException: (msg) => mostrarMensaje(msg)
         });
@@ -59,12 +61,19 @@
         const tBodyBatallas = document.getElementById('tablaBatallas');
         const detalleExito = document.getElementById('detalleExito');
 
+        View.handler('entrarPreparacion', () => {
+            window.location.href = '/desplegarFlota.html';
+        });
+
+        View.handler('entrarCombate', () => {
+            window.location.href = '/combate.html';
+        });
 
         View.handler('estadisticas', (e) => {
             totalGanadas.textContent = e.batallasGanadas;
             totalPerdidas.textContent = e.batallasPerdidas;
             exito.textContent = e.exitoDeCampania + '%';
-            detalleExito.textContent = '( ' + e.batallasGanadas + ' de ' + (e.batallasGanadas + e.batallasPerdidas) + ' batallas)';
+            detalleExito.textContent = '( ' + e.batallasGanadas + ' de ' + e.totalBatallas + ' batallas)';
 
         });
 
@@ -75,16 +84,28 @@
                 fila.innerHTML = `
                     <td>${batalla.nombre}</td>
                     <td>${batalla.dimensiones}</td>
-                    <td>${batalla.estado}</td>
+                    <td><span class="badge ${clasesEstado[batalla.estado]}">${batalla.estado}</span></td>
                     <td>${batalla.integridadFlotaPropia}</td>
                     <td>${batalla.integridadFlotaEnemiga}</td>
-                    <td> <button class="btnEntrar" data-nombre="${batalla.nombre}"> Entrar > </button></td>
+                    <td><button class="btn chico btnEntrar" data-nombre="${batalla.nombre}">Entrar</button></td>
                 `;
                 tBodyBatallas.appendChild(fila);
             });
         });
 
-        //
+        CommandDispatcher.startView(View);
+
+        // Para mostrar el estado con css
+        const clasesEstado = {
+            'En preparación': 'en-preparacion',
+            'En combate': 'en-combate',
+            'Ganada': 'ganada',
+            'Perdida': 'perdida'
+        };
+
+        document.getElementById('btnNueva').addEventListener('click', () => {
+            window.location.href = '/prepararBatalla.html';
+        });
 
         tBodyBatallas.addEventListener('click', (event) => {
             const boton = event.target.closest('.btnEntrar');
@@ -96,8 +117,11 @@
             }
         });
 
-
-        CommandDispatcher.startView(View);
+        // Conectar SSE
+        const sseConnection = new SSECommandDispatcher(
+            '/sse/registrarSSE',
+            CommandDispatcher
+        );
 
     </script>
     <script src="utilesVista.js"></script>

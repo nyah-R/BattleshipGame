@@ -17,26 +17,20 @@
         <section class="panel">
             <h2>Desplegando la flota</h2>
             <h4>Lugar del combate: <span id="lugar"></span></h4>
-
             <div class="juego con-lateral">
                 <div id="tablero"></div>
-
                 <aside class="lateral">
-                    <h3>Barcos disponibles</h3>
+                    <h3 class="titulo-flota">Barcos disponibles</h3>
                     <ol id="listaBarcos"></ol>
-
                     <div class="orientacion">
                         <h3>Orientación</h3>
-                        <label><input type="radio" name="orientacion" value="H" checked> Horizontal</label>
-                        <label><input type="radio" name="orientacion" value="V"> Vertical</label>
+                        <label><input type="radio" name="orientacion" value="0" checked> Horizontal</label>
+                        <label><input type="radio" name="orientacion" value="1"> Vertical</label>
                     </div>
-
                     <div id="leyenda" class="leyenda"></div>
-
                     <button type="button" id="btnLibrar" class="btn verde">Librar batalla ›</button>
                 </aside>
             </div>
-
             <div class="acciones izq">
                 <button type="button" id="btnVolver" class="btn">‹ Volver a la sala de operaciones</button>
             </div>
@@ -52,23 +46,78 @@
 
         import CommandDispatcher from '/CommandDispatcher.js';
         import BattleShipBoard from "./BattleShipBoard.js";
+        import SSECommandDispatcher from '/SSECommandDispatcher.js';
+
+        const btnLibrar = document.getElementById('btnLibrar');
+        const btnVolver = document.getElementById('btnVolver');
 
         const view = CommandDispatcher.registerView('desplegarFlota', {
             urlInicio: '/desplegarFlota/inicializarVista',
+            urlCierre: '/desplegarFlota/finalizarCU',
             onError: () => mostrarMensaje('Error de comunicación con el servidor'),
             onException: (msg) => mostrarMensaje(msg)
         });
-
-
-        document.getElementById('btnVolver').addEventListener('click', () => document.location.href = '/');
 
         const board = new BattleShipBoard(
             document.getElementById("tablero"),
             CommandDispatcher, { tamanoFuente: 14, tamanoIcono: 25 }
         );
 
+        view.handler('lugar', (nombre) =>
+            document.getElementById('lugar').textContent = nombre);
+
+        view.handler('barcosDisponibles', (barcos) => {
+            const lista = document.getElementById('listaBarcos');
+            lista.replaceChildren();
+            barcos.forEach((barco, indice) => {
+                const li = document.createElement('li');
+                if (indice === 0) li.classList.add('seleccionado');
+                const numero = document.createElement('span');
+                numero.className = 'numero-barco';
+                numero.textContent = String(indice + 1).padStart(2, '0');
+                const nombre = document.createElement('span');
+                nombre.className = 'nombre-barco';
+                nombre.textContent = barco.nombre;
+                li.append(numero, nombre);
+                lista.appendChild(li);
+            });
+        });
+
+        view.handler('celdasPropias', (celdas) =>
+            celdas.forEach(celda => board.mostrarAguasPropias(celda)));
+
+        view.handler('leyenda', (texto) =>
+            document.getElementById('leyenda').textContent = texto);
+
+        view.handler('mostrarMensaje', (texto) => mostrarMensaje(texto));
+
+        view.handler('volver', (url) =>
+            document.location.href = url);
+
+        view.handler('librar', (url) =>
+            document.location.href = url);
+
         CommandDispatcher.startView(view);
-        
+
+        btnVolver.addEventListener('click', () => {
+            document.location.href = '/';
+        });
+
+        btnLibrar.addEventListener('click', () =>
+            CommandDispatcher.submit('/desplegarFlota/librarBatalla'));
+
+
+        document.querySelectorAll('input[name="orientacion"]').forEach(radio =>
+            radio.addEventListener('change', () =>
+                CommandDispatcher.submit('/desplegarFlota/orientacion', { orientacion: radio.value })));
+
+
+        // Conectar SSE
+        const sseConnection = new SSECommandDispatcher(
+            '/sse/registrarSSE',
+            CommandDispatcher
+        );
+
     </script>
 </body>
 

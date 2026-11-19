@@ -20,6 +20,22 @@ public abstract class EstadoBatalla {
 
     public abstract Jugador getGanador();
 
+    public abstract void disparar(int fila, int col) throws IngresoInvalidoException;
 
+    public void ubicarBarco(int fila, int columna, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Solo se pueden ubicar barcos en preparación");
+    }
 
+    public boolean estaEnPreparacion() {
+        return false;
+    }
+
+    public void librarBatalla() throws IngresoInvalidoException {
+
+    }
+
+    public boolean revelaFlotaEnemiga() {
+        return false;
+    }
 }

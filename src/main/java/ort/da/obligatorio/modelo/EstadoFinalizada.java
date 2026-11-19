@@ -23,4 +23,18 @@ public class EstadoFinalizada extends EstadoBatalla {
         return "Perdida";
     }
 
+    @Override
+    public void librarBatalla() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Ya esta Finalizada");
+    }
+
+    @Override
+    public boolean revelaFlotaEnemiga() {
+        return getBatalla().esPerdida();
+    }
+
+    @Override
+    public void disparar(int fila, int col) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla ya finalizó");
+    }
 }

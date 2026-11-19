@@ -1,35 +1,60 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.List;
+
 public abstract class Jugador {
 
-    private Oceano oceano;
+    protected Oceano oceano;
+    protected Flota flota;
 
-    public Jugador(Oceano oceano) {
-        this.oceano = oceano;
+    private static final double MAX_DENSIDAD = 0.25;
+
+    public Jugador(int celdasH, int celdasV, List<Integer> cantidadesBarcos, List<TipoBarco> tipoBarcos)
+            throws IngresoInvalidoException {
+        this.oceano = new Oceano(celdasH, celdasV);
+        this.flota = new Flota(cantidadesBarcos, tipoBarcos);
+        validarDensidad();
+    }
+
+    public Flota getFlota() {
+        return flota;
     }
 
     public Oceano getOceano() {
         return oceano;
     }
 
+    private void validarDensidad() throws IngresoInvalidoException {
+        double densidad = (double) flota.cantCeldasFlota() / oceano.cantCeldasOceano();
+        if (densidad >= MAX_DENSIDAD) {
+            throw new IngresoInvalidoException("El tamaño de la flota supera el 25% del océano.");
+        }
+    }
+
     public boolean perdio() {
-        return oceano.flotaHundida();
+        return flota.estaHundida();
     }
 
-    public int cantCeldasSanas() {
-        return oceano.cantCeldasSanas();
+    public boolean barcosPosicionados() {
+        return flota.barcosPosicionados();
     }
 
-    public int cantCeldasFlota() {
-        return oceano.cantCeldasFlota();
+    public void ubicarBarco(int fila, int columna, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        Barco barco = flota.obtenerSiguienteBarcoAUbicar();
+        oceano.ubicarBarco(fila, columna, barco, orientacion);
     }
 
-    public int getCantCeldasH() {
-        return oceano.getCantCeldasH();
+    public void recibirDisparo(int fila, int col) throws IngresoInvalidoException {
+        Celda c = oceano.disparar(fila, col);
+        flota.registrarHundimiento(c);
     }
 
-    public int getCantCeldasV() {
-        return oceano.getCantCeldasV();
+    public void dispararA(Jugador enemigo) throws IngresoInvalidoException {
+        Celda celda = proximoDisparo(enemigo.getOceano());
+        enemigo.recibirDisparo(celda.getFila(), celda.getColumna());
     }
+
+    protected abstract Celda proximoDisparo(Oceano oceanoEnemigo) throws IngresoInvalidoException;
 
 }

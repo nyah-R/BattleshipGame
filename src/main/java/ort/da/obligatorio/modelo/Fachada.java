@@ -3,13 +3,19 @@ package ort.da.obligatorio.modelo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Fachada {
+import ort.da.obligatorio.observador.Observable;
+
+public class Fachada extends Observable {
+
+    public enum Eventos {
+        cambioListaBatallasSistema,
+        cambioBatalla
+    }
 
     private static Fachada instancia;
     private SistemaBatalla sBatalla = new SistemaBatalla();
 
     private Fachada() {
-        // constructor privado
     }
 
     public static synchronized Fachada getInstancia() {
@@ -21,6 +27,14 @@ public class Fachada {
 
     public ArrayList<Batalla> getBatallas() {
         return sBatalla.getBatallas();
+    }
+
+    public ArrayList<TipoBarco> getTipoBarcos() {
+        return sBatalla.getTipoBarcos();
+    }
+
+    public ArrayList<TipoTactica> getTipoTacticas() {
+        return sBatalla.getTipoTacticas();
     }
 
     public int batallasGanadas() {
@@ -35,12 +49,8 @@ public class Fachada {
         return sBatalla.exitoDeCampania();
     }
 
-    public ArrayList<TipoBarco> getTipoBarcos() {
-        return sBatalla.getTipoBarcos();
-    }
-
-    public ArrayList<TipoTactica> getTipoTacticas() {
-        return sBatalla.getTipoTacticas();
+    public int totalBatallas() {
+        return sBatalla.totalBatallas();
     }
 
     public void agregarTipoTactica(String nombre) {
@@ -51,8 +61,13 @@ public class Fachada {
         sBatalla.agregarTipoBarco(nombre, tamanio);
     }
 
-    public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades) {
+    public Batalla crearBatalla(String nom, TipoTactica tac, int celdasH, int celdasV, List<Integer> cantidades)
+            throws IngresoInvalidoException {
         return sBatalla.crearBatalla(nom, tac, celdasH, celdasV, cantidades);
+    }
+
+    public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
+        return sBatalla.buscarBatalla(nombre);
     }
 
 }
