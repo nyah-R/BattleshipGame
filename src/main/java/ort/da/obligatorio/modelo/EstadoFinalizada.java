@@ -32,4 +32,9 @@ public class EstadoFinalizada extends EstadoBatalla {
     public boolean revelaFlotaEnemiga() {
         return getBatalla().esPerdida();
     }
+
+    @Override
+    public void disparar(int fila, int col) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla ya finalizó");
+    }
 }

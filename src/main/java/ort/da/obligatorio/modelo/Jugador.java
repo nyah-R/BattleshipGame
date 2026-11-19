@@ -16,19 +16,19 @@ public abstract class Jugador {
         validarDensidad();
     }
 
-    private void validarDensidad() throws IngresoInvalidoException {
-        double densidad = (double) flota.cantCeldasFlota() / oceano.cantCeldasOceano();
-        if (densidad >= MAX_DENSIDAD) {
-            throw new IngresoInvalidoException("El tamaño de la flota supera el 25% del océano.");
-        }
-    }
-
     public Flota getFlota() {
         return flota;
     }
 
     public Oceano getOceano() {
         return oceano;
+    }
+
+    private void validarDensidad() throws IngresoInvalidoException {
+        double densidad = (double) flota.cantCeldasFlota() / oceano.cantCeldasOceano();
+        if (densidad >= MAX_DENSIDAD) {
+            throw new IngresoInvalidoException("El tamaño de la flota supera el 25% del océano.");
+        }
     }
 
     public boolean perdio() {

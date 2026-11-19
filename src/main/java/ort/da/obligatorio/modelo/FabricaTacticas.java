@@ -2,7 +2,7 @@ package ort.da.obligatorio.modelo;
 
 public class FabricaTacticas {
 
-    // esto esta para desde Precarga no fallar en el nombre mal escrito
+    // para desde Precarga no fallar en el nombre mal escrito
     public static final String SECUENCIAL = "Secuencial";
     public static final String ESPIRAL = "Espiral";
     public static final String CAZA_ATAQUE = "CazaAtaque";

@@ -29,6 +29,14 @@ public class Fachada extends Observable {
         return sBatalla.getBatallas();
     }
 
+    public ArrayList<TipoBarco> getTipoBarcos() {
+        return sBatalla.getTipoBarcos();
+    }
+
+    public ArrayList<TipoTactica> getTipoTacticas() {
+        return sBatalla.getTipoTacticas();
+    }
+
     public int batallasGanadas() {
         return sBatalla.batallasGanadas();
     }
@@ -39,14 +47,6 @@ public class Fachada extends Observable {
 
     public int exitoDeCampania() {
         return sBatalla.exitoDeCampania();
-    }
-
-    public ArrayList<TipoBarco> getTipoBarcos() {
-        return sBatalla.getTipoBarcos();
-    }
-
-    public ArrayList<TipoTactica> getTipoTacticas() {
-        return sBatalla.getTipoTacticas();
     }
 
     public void agregarTipoTactica(String nombre) {

@@ -1,18 +1,14 @@
 package ort.da.obligatorio.presentador;
 
-import java.util.List;
-
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.context.annotation.SessionScope;
 
-import ort.da.obligatorio.modelo.Barco;
 import ort.da.obligatorio.modelo.Batalla;
 import ort.da.obligatorio.modelo.IngresoInvalidoException;
 import ort.da.obligatorio.modelo.Orientacion;
-import ort.da.obligatorio.modelo.SituacionCelda;
 import ort.da.obligatorio.observador.Observable;
 import ort.da.obligatorio.observador.Observador;
 
@@ -41,9 +37,8 @@ public class PresentadorDesplegarFlota implements Observador {
     }
 
     @PostMapping("/librarBatalla")
-    public Commands librarBatalla() throws IngresoInvalidoException {
+    public void librarBatalla() throws IngresoInvalidoException {
         batalla.librarBatalla();
-        return Commands.create(librar());
     }
 
     @PostMapping("/orientacion")
@@ -89,12 +84,12 @@ public class PresentadorDesplegarFlota implements Observador {
     }
 
     private Command librar() {
-        return new Command("batallaLibrada", null);
+        return new Command("librar", "/combate.html");
     }
 
-
     private Command celdasPropias() {
-        return new Command("celdasPropias", CeldaDTO.listaDTOs(batalla.celdasAguasPropias()));
+        return new Command("celdasPropias",
+                CeldaDTO.listaDTOs(batalla.getJugadorHumano().getOceano().getCeldasVisiblesParaDuenio()));
     }
 
     private Command inicializar() {
@@ -106,13 +101,8 @@ public class PresentadorDesplegarFlota implements Observador {
     }
 
     private Command leyenda() {
-        String texto = "Batalla preparada";
-        List<Barco> sinUbicar = batalla.getJugadorHumano().getFlota().getBarcosSinUbicar();
-        if (!sinUbicar.isEmpty()) {
-            texto = "Posicione su " + sinUbicar.get(0).getNombre().toLowerCase()
-                    + " en forma " + orientacion.name().toLowerCase();
-        }
-        return new Command("leyenda", texto);
+        return new Command("leyenda",
+                BarcoDTO.leyenda(batalla.getJugadorHumano().getFlota().getBarcosSinUbicar(), orientacion));
     }
 
     private Command mensaje(String texto) {

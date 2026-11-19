@@ -66,17 +66,8 @@ public class Batalla extends Observable {
         Fachada.getInstancia().notificar(Fachada.Eventos.cambioBatalla);
     }
 
-    public List<Celda> celdasAguasPropias() {
-        return jugadorHumano.getOceano().getCeldasVisiblesParaDuenio();
-    }
-
-    public List<Celda> celdasAguasEnemigas() {
-        Oceano oceanoEnemigo = jugadorMaquina.getOceano();
-        List<Celda> celdas = oceanoEnemigo.getCeldasVisiblesParaOponente();
-        if (estado.revelaFlotaEnemiga()) {
-            celdas.addAll(oceanoEnemigo.getCeldasSinDescubrir());
-        }
-        return celdas;
+    private void finalizar() {
+        cambiarEstado(new EstadoFinalizada(this));
     }
 
     // ------------ asignación de nombre y chequeo ---------------
@@ -108,11 +99,22 @@ public class Batalla extends Observable {
         notificar(Eventos.cambioFlota);
     }
 
-    public boolean estaEnPreparacion() {
-        return estado.estaEnPreparacion();
+    // -----------------------Cambios Estado ---------------------------
+
+    public void librarBatalla() throws IngresoInvalidoException {
+        estado.librarBatalla();
     }
 
-    // para que no choquen 2 disparos casi a la vez
+    protected void iniciarCombate() throws IngresoInvalidoException {
+        if (!jugadorHumano.barcosPosicionados()) {
+            throw new IngresoInvalidoException("Debe posicionar todos sus barcos primero");
+        }
+        jugadorMaquina.ubicarFlotaAleatoria();
+        cambiarEstado(new EstadoCombate(this));
+    }
+
+    // -------------------------------------------------------------
+
     public synchronized void disparar(int fila, int col) throws IngresoInvalidoException {
         estado.disparar(fila, col);
     }
@@ -135,20 +137,21 @@ public class Batalla extends Observable {
         Fachada.getInstancia().notificar(Fachada.Eventos.cambioBatalla);
     }
 
-    private void finalizar() {
-        cambiarEstado(new EstadoFinalizada(this));
-    }
+    // ------------------------Información----------------------------------
 
-    public void librarBatalla() throws IngresoInvalidoException {
-        estado.librarBatalla();
-    }
-
-    protected void iniciarCombate() throws IngresoInvalidoException {
-        if (!jugadorHumano.barcosPosicionados()) {
-            throw new IngresoInvalidoException("Debe posicionar todos sus barcos primero");
+    // depende del estado
+    public List<Celda> celdasAguasEnemigas() {
+        Oceano oceanoEnemigo = jugadorMaquina.getOceano();
+        List<Celda> celdas = oceanoEnemigo.getCeldasVisiblesParaOponente();
+        if (estado.revelaFlotaEnemiga()) {
+            celdas.addAll(oceanoEnemigo.getCeldasSinDescubrir());
         }
-        jugadorMaquina.ubicarFlotaAleatoria();
-        cambiarEstado(new EstadoCombate(this));
+        return celdas;
+    }
+
+    // solo para la vista
+    public boolean estaEnPreparacion() {
+        return estado.estaEnPreparacion();
     }
 
 }

@@ -44,7 +44,7 @@ public class PresentadorCrearBatalla {
     // COMANDOS
 
     private Command batallaExitosa(String urlDestino) {
-        return new Command("batallaExitosa", urlDestino );
+        return new Command("batallaExitosa", urlDestino);
     }
 
     private Command tiposTacticas() {

@@ -27,4 +27,9 @@ public class EstadoPreparacion extends EstadoBatalla {
         getBatalla().iniciarCombate();
     }
 
+    @Override
+    public void disparar(int fila, int col) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla no está en combate");
+    }
+
 }

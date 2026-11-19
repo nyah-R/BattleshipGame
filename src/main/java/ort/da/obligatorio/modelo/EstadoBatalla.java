@@ -1,7 +1,5 @@
 package ort.da.obligatorio.modelo;
 
-import java.util.List;
-
 public abstract class EstadoBatalla {
 
     private Batalla batalla;
@@ -22,6 +20,8 @@ public abstract class EstadoBatalla {
 
     public abstract Jugador getGanador();
 
+    public abstract void disparar(int fila, int col) throws IngresoInvalidoException;
+
     public void ubicarBarco(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Solo se pueden ubicar barcos en preparación");
@@ -29,10 +29,6 @@ public abstract class EstadoBatalla {
 
     public boolean estaEnPreparacion() {
         return false;
-    }
-
-    public void disparar(int fila, int col) throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("La batalla no está en combate");
     }
 
     public void librarBatalla() throws IngresoInvalidoException {

@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.context.annotation.SessionScope;
 
-import ort.da.obligatorio.modelo.Barco;
 import ort.da.obligatorio.modelo.Batalla;
 import ort.da.obligatorio.modelo.IngresoInvalidoException;
 import ort.da.obligatorio.observador.Observable;
@@ -32,7 +31,7 @@ public class PresentadorCombate implements Observador {
       this.batalla = batalla;
       batalla.agregarObservador(this);
       Commands cmds = Commands.create(inicializar(), nombre());
-      agregarTableros(cmds);
+      datosCombate(cmds);
       return cmds;
    }
 
@@ -46,7 +45,7 @@ public class PresentadorCombate implements Observador {
          throws IngresoInvalidoException {
       batalla.disparar(coordenadaVertical, coordenadaHorizontal);
       Commands cmds = Commands.create();
-      agregarTableros(cmds);
+      datosCombate(cmds);
       return cmds;
    }
 
@@ -68,11 +67,7 @@ public class PresentadorCombate implements Observador {
    }
 
    private Command bajas() {
-      String texto = "";
-      for (Barco b : batalla.getJugadorMaquina().getFlota().getBarcosHundidos()) {
-         texto += "{" + b.getTamanio() + "} ";
-      }
-      return new Command("bajasEnemigas", texto.trim());
+      return new Command("bajasEnemigas", BarcoDTO.bajas(batalla.getJugadorMaquina().getFlota().getBarcosHundidos()));
    }
 
    private Command ronda() {
@@ -87,9 +82,9 @@ public class PresentadorCombate implements Observador {
       return new Command("nombre", batalla.getNombreBatalla());
    }
 
-   private void agregarTableros(Commands cmds) {
+   private void datosCombate(Commands cmds) {
       cmds.add(bajas(), ronda(), estado());
-      for (ValorDto v : CeldaDTO.listaDTOs(batalla.celdasAguasPropias())) {
+      for (ValorDto v : CeldaDTO.listaDTOs(batalla.getJugadorHumano().getOceano().getCeldasVisiblesParaDuenio())) {
          cmds.add(new Command("mostrarAguasPropias", v));
       }
       for (ValorDto v : CeldaDTO.listaDTOs(batalla.celdasAguasEnemigas())) {
@@ -107,7 +102,7 @@ public class PresentadorCombate implements Observador {
    public void actualizar(Object evento, Observable origen) {
       if (evento.equals(Batalla.Eventos.disparoRealizado) || evento.equals(Batalla.Eventos.cambioEstado)) {
          Commands cmds = Commands.create();
-         agregarTableros(cmds);
+         datosCombate(cmds);
          conexionNavegador.enviarJSON(cmds);
       }
    }

@@ -59,6 +59,7 @@ public class Oceano {
     public List<Celda> getCeldasSinDescubrir() {
         return getCeldas(SituacionCelda.BARCO_SANO);
     }
+    
     // ---------Logica de validar creacion oceano + creacion -----------
 
     private void validarCantCeldas() throws IngresoInvalidoException {

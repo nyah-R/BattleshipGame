@@ -24,7 +24,7 @@ public class Espiral extends Tactica {
                 { 1, 0 } };
 
         int longitud = 1;
-        int visitadas = 0;
+        int visitadas = 1; // porque ya cuenta la central (fila, columna)
 
         // disparo a la central si todavia no esta
         if (!celda.isDisparada()) {
@@ -41,16 +41,13 @@ public class Espiral extends Tactica {
                     Boolean dentroDelOceano = oceano.estaEnTablero(fila, columna);
                     if (dentroDelOceano) {
                         visitadas++;
-                    }
-
-                    Celda celdaActual = oceano.getCelda(fila, columna);
-
-                    if (!celdaActual.isDisparada()) {
-                        return celdaActual;
+                        Celda celdaActual = oceano.getCelda(fila, columna);
+                        if (!celdaActual.isDisparada()) {
+                            return celdaActual;
+                        }
                     }
                 }
 
-                // Aumentar la longitud cada dos direcciones
                 if (direccion % 2 == 1) {
                     longitud++;
                 }

@@ -21,6 +21,8 @@ public class SistemaBatalla {
         return tipoTacticas;
     }
 
+    // -------------------- Estadisticas --------------------------------
+
     public int batallasGanadas() {
         int contador = 0;
         for (Batalla batalla : batallas) {
@@ -41,23 +43,14 @@ public class SistemaBatalla {
         return contador;
     }
 
-    public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
-        for (Batalla b : batallas) {
-            if (b.tieneNombre(nombre)) {
-                return b;
-            }
-        }
-        throw new IngresoInvalidoException("No existe la batalla " + nombre);
-    }
-
-    // --------------------------------------------------------------------------------------
-
     public int exitoDeCampania() {
         if (batallas.size() == 0) {
             return 0;
         }
         return batallasGanadas() * 100 / batallas.size();
     }
+
+    // --------------------- Agregar / crear -----------------------------------
 
     public void agregarTipoBarco(String nombre, int tamanio) {
         tipoBarcos.add(new TipoBarco(nombre, tamanio));
@@ -84,6 +77,8 @@ public class SistemaBatalla {
         return b;
     }
 
+    // --------------------- Busqueda / chequeo -----------------------------------
+
     private boolean nombreRepetido(String nombre) {
         for (Batalla b : batallas) {
             if (b.tieneNombre(nombre))
@@ -92,4 +87,12 @@ public class SistemaBatalla {
         return false;
     }
 
+    public Batalla buscarBatalla(String nombre) throws IngresoInvalidoException {
+        for (Batalla b : batallas) {
+            if (b.tieneNombre(nombre)) {
+                return b;
+            }
+        }
+        throw new IngresoInvalidoException("No existe la batalla " + nombre);
+    }
 }

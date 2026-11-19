@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ort.da.obligatorio.modelo.Barco;
+import ort.da.obligatorio.modelo.Orientacion;
 
 public class BarcoDTO {
 
@@ -27,5 +28,22 @@ public class BarcoDTO {
             dtos.add(new BarcoDTO(b));
         }
         return dtos;
+    }
+
+    public static String bajas(List<Barco> barcosHundidos) {
+        String texto = "";
+        for (Barco b : barcosHundidos) {
+            texto += "{" + b.getTamanio() + "} ";
+        }
+        return texto.trim();
+    }
+
+    public static String leyenda(List<Barco> sinUbicar, Orientacion orientacion) {
+        String texto = "Batalla preparada";
+        if (!sinUbicar.isEmpty()) {
+            texto = "Posicione su " + sinUbicar.get(0).getNombre().toLowerCase()
+                    + " en forma " + orientacion.name().toLowerCase();
+        }
+        return texto;
     }
 }

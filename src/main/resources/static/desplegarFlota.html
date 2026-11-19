@@ -82,8 +82,6 @@
             });
         });
 
-        view.handler('batallaLibrada', () => document.location.href = '/combate.html');
-
         view.handler('celdasPropias', (celdas) =>
             celdas.forEach(celda => board.mostrarAguasPropias(celda)));
 
@@ -95,11 +93,14 @@
         view.handler('volver', (url) =>
             document.location.href = url);
 
-        view.handler('batallaLibrada', () =>
-            document.location.href = "/combate.html");
+        view.handler('librar', (url) =>
+            document.location.href = url);
 
         CommandDispatcher.startView(view);
 
+        btnVolver.addEventListener('click', () => {
+            document.location.href = '/';
+        });
 
         btnLibrar.addEventListener('click', () =>
             CommandDispatcher.submit('/desplegarFlota/librarBatalla'));
