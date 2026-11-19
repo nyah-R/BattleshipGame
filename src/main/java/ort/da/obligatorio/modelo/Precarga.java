@@ -52,6 +52,7 @@ public class Precarga {
         Batalla b1 = fachada.crearBatalla("Tormenta Roja", cazaAtaque, 6, 6, Arrays.asList(0, 0, 2, 0, 1));
         b1.ubicarBarco(1, 1, Orientacion.VERTICAL);
 
+    
         Batalla b2 = fachada.crearBatalla("El Ocaso del Kraken", espiral, 8, 9, Arrays.asList(1, 2, 0, 0, 2));
         b2.ubicarBarco(2, 1, Orientacion.HORIZONTAL);
         b2.ubicarBarco(0, 7, Orientacion.VERTICAL);

@@ -27,7 +27,6 @@ public class Observable {
                 System.err.println("Error al notificar evento: " + e.getMessage());
                 e.printStackTrace();
             }
-
         }
     }
 }

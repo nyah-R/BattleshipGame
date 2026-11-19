@@ -1,5 +1,7 @@
 package ort.da.obligatorio.modelo;
 
+import java.util.List;
+
 public abstract class EstadoBatalla {
 
     private Batalla batalla;
@@ -35,5 +37,9 @@ public abstract class EstadoBatalla {
 
     public void librarBatalla() throws IngresoInvalidoException {
 
+    }
+
+    public boolean revelaFlotaEnemiga() {
+        return false;
     }
 }

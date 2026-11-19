@@ -28,4 +28,8 @@ public class EstadoFinalizada extends EstadoBatalla {
         throw new IngresoInvalidoException("Ya esta Finalizada");
     }
 
+    @Override
+    public boolean revelaFlotaEnemiga() {
+        return getBatalla().esPerdida();
+    }
 }

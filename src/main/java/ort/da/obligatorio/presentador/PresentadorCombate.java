@@ -1,7 +1,5 @@
 package ort.da.obligatorio.presentador;
 
-import java.util.List;
-
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,9 +8,7 @@ import org.springframework.web.context.annotation.SessionScope;
 
 import ort.da.obligatorio.modelo.Barco;
 import ort.da.obligatorio.modelo.Batalla;
-import ort.da.obligatorio.modelo.Celda;
 import ort.da.obligatorio.modelo.IngresoInvalidoException;
-import ort.da.obligatorio.modelo.SituacionCelda;
 import ort.da.obligatorio.observador.Observable;
 import ort.da.obligatorio.observador.Observador;
 
@@ -35,7 +31,9 @@ public class PresentadorCombate implements Observador {
       }
       this.batalla = batalla;
       batalla.agregarObservador(this);
-      return agregarTableros(Commands.create(inicializar(), nombre()));
+      Commands cmds = Commands.create(inicializar(), nombre());
+      agregarTableros(cmds);
+      return cmds;
    }
 
    @PostMapping("/clickEnAguasPropias")
@@ -47,12 +45,16 @@ public class PresentadorCombate implements Observador {
    public Commands disparar(int coordenadaVertical, int coordenadaHorizontal)
          throws IngresoInvalidoException {
       batalla.disparar(coordenadaVertical, coordenadaHorizontal);
-      return agregarTableros(Commands.create());
+      Commands cmds = Commands.create();
+      agregarTableros(cmds);
+      return cmds;
    }
 
    @PostMapping("/finalizarCU")
    public void finalizarCU() {
-      batalla.quitarObservador(this);
+      if (batalla != null) {
+         batalla.quitarObservador(this);
+      }
    }
 
    // COMANDOS
@@ -85,30 +87,14 @@ public class PresentadorCombate implements Observador {
       return new Command("nombre", batalla.getNombreBatalla());
    }
 
-   private void agregarCeldas(Commands cmds, String comando, List<Celda> celdas, String valor) {
-      for (Celda c : celdas) {
-         cmds.add(new Command(comando,
-               new ValorDto(c.getFila(), c.getColumna(), valor)));
-      }
-   }
-
-   private Commands agregarTableros(Commands cmds) {
+   private void agregarTableros(Commands cmds) {
       cmds.add(bajas(), ronda(), estado());
-      agregarCeldas(cmds, "mostrarAguasPropias",
-            batalla.getJugadorHumano().getOceano().getCeldas(SituacionCelda.BARCO_SANO), "barco");
-      agregarCeldas(cmds, "mostrarAguasPropias",
-            batalla.getJugadorHumano().getOceano().getCeldas(SituacionCelda.IMPACTO), "impacto");
-      agregarCeldas(cmds, "mostrarAguasPropias", batalla.getJugadorHumano().getOceano().getCeldas(SituacionCelda.AGUA),
-            "agua");
-      agregarCeldas(cmds, "mostrarAguasEnemigas",
-            batalla.getJugadorMaquina().getOceano().getCeldas(SituacionCelda.IMPACTO), "impacto");
-      agregarCeldas(cmds, "mostrarAguasEnemigas",
-            batalla.getJugadorMaquina().getOceano().getCeldas(SituacionCelda.AGUA), "agua");
-      if (batalla.esPerdida()) {
-         agregarCeldas(cmds, "mostrarAguasEnemigas",
-               batalla.getJugadorMaquina().getOceano().getCeldas(SituacionCelda.BARCO_SANO), "barco");
+      for (ValorDto v : CeldaDTO.listaDTOs(batalla.celdasAguasPropias())) {
+         cmds.add(new Command("mostrarAguasPropias", v));
       }
-      return cmds;
+      for (ValorDto v : CeldaDTO.listaDTOs(batalla.celdasAguasEnemigas())) {
+         cmds.add(new Command("mostrarAguasEnemigas", v));
+      }
    }
 
    private Command mensaje(String texto) {
@@ -120,7 +106,9 @@ public class PresentadorCombate implements Observador {
    @Override
    public void actualizar(Object evento, Observable origen) {
       if (evento.equals(Batalla.Eventos.disparoRealizado) || evento.equals(Batalla.Eventos.cambioEstado)) {
-         conexionNavegador.enviarJSON(agregarTableros(Commands.create()));
+         Commands cmds = Commands.create();
+         agregarTableros(cmds);
+         conexionNavegador.enviarJSON(cmds);
       }
    }
 

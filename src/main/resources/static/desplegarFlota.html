@@ -93,11 +93,13 @@
         view.handler('mostrarMensaje', (texto) => mostrarMensaje(texto));
 
         view.handler('volver', (url) =>
-            document.location.href =url);
+            document.location.href = url);
+
+        view.handler('batallaLibrada', () =>
+            document.location.href = "/combate.html");
 
         CommandDispatcher.startView(view);
 
-        btnVolver.addEventListener('click', () => document.location.href = '/');
 
         btnLibrar.addEventListener('click', () =>
             CommandDispatcher.submit('/desplegarFlota/librarBatalla'));

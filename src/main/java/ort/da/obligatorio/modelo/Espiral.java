@@ -11,31 +11,50 @@ public class Espiral extends Tactica {
 
         int filas = oceano.getCantCeldasV();
         int columnas = oceano.getCantCeldasH();
+
+        // Comenzar desde el centro del océano
         int fila = (filas - 1) / 2;
         int columna = (columnas - 1) / 2;
         Celda celda = oceano.getCelda(fila, columna);
-        int[][] direcciones = { { 0, 1 }, { -1, 0 }, { 0, -1 }, { 1, 0 } };
+
+        int[][] direcciones = {
+                { 0, 1 },
+                { -1, 0 },
+                { 0, -1 },
+                { 1, 0 } };
+
         int longitud = 1;
         int visitadas = 0;
 
+        // disparo a la central si todavia no esta
         if (!celda.isDisparada()) {
             return celda;
         }
 
         while (visitadas < filas * columnas) {
-            for (int d = 0; d < 4; d++) {
+            for (int direccion = 0; direccion < 4; direccion++) {
                 for (int paso = 0; paso < longitud; paso++) {
-                    fila += direcciones[d][0];
-                    columna += direcciones[d][1];
 
-                    if (fila >= 0 && fila < filas && columna >= 0 && columna < columnas) {
+                    fila += direcciones[direccion][0];
+                    columna += direcciones[direccion][1];
+
+                    Boolean dentroDelOceano = oceano.estaEnTablero(fila, columna);
+                    if (dentroDelOceano) {
                         visitadas++;
-                        if (!celda.isDisparada())
-                            return celda;
+                    }
+
+                    Celda celdaActual = oceano.getCelda(fila, columna);
+
+                    if (!celdaActual.isDisparada()) {
+                        return celdaActual;
                     }
                 }
-                if (d % 2 == 1)
+
+                // Aumentar la longitud cada dos direcciones
+                if (direccion % 2 == 1) {
                     longitud++;
+                }
+
             }
         }
         return null;

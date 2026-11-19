@@ -28,16 +28,16 @@ public class PresentadorSalaOperaciones implements Observador {
 
     @PostMapping("/iniciarCU")
     public Commands iniciarCU() {
-        fachada.agregarObservador(this);
+        Fachada.getInstancia().agregarObservador(this);
         return Commands.create(estadisticas(), batallas());
     }
 
     @PostMapping("/entrar")
     public Commands entrarBatalla(HttpSession sesionHttp, @RequestParam String nombre)
             throws IngresoInvalidoException {
-        Batalla b = fachada.buscarBatalla(nombre);
-        sesionHttp.setAttribute("batalla", b);
-        if (b.estaEnPreparacion()) {
+        Batalla batalla = fachada.buscarBatalla(nombre);
+        sesionHttp.setAttribute("batalla", batalla);
+        if (batalla.estaEnPreparacion()) {
             return Commands.create(new Command("entrarPreparacion", ""));
         }
         return Commands.create(new Command("entrarCombate", ""));
@@ -45,7 +45,7 @@ public class PresentadorSalaOperaciones implements Observador {
 
     @PostMapping("/finalizarCU")
     public void finalizarCU() {
-        fachada.quitarObservador(this);
+        Fachada.getInstancia().quitarObservador(this);
     }
 
     // COMANDOS
@@ -64,7 +64,8 @@ public class PresentadorSalaOperaciones implements Observador {
 
     @Override
     public void actualizar(Object evento, Observable origen) {
-        if (evento.equals(Fachada.Eventos.cambioListaBatallasSistema)) {
+        if (evento.equals(Fachada.Eventos.cambioListaBatallasSistema)
+                || evento.equals(Fachada.Eventos.cambioBatalla)) {
             conexionNavegador.enviarJSON(Commands.create(batallas(), estadisticas()));
         }
     }

@@ -43,7 +43,7 @@ public class PresentadorDesplegarFlota implements Observador {
     @PostMapping("/librarBatalla")
     public Commands librarBatalla() throws IngresoInvalidoException {
         batalla.librarBatalla();
-        return Commands.create(new Command("batallaLibrada", ""));
+        return Commands.create(librar());
     }
 
     @PostMapping("/orientacion")
@@ -71,7 +71,10 @@ public class PresentadorDesplegarFlota implements Observador {
 
     @PostMapping("/finalizarCU")
     public void finalizarCU() {
-        batalla.quitarObservador(this);
+        if (batalla != null) {
+            batalla.quitarObservador(this);
+
+        }
     }
 
     // COMANDOS
@@ -85,10 +88,13 @@ public class PresentadorDesplegarFlota implements Observador {
                 BarcoDTO.listaDTOs(batalla.getJugadorHumano().getFlota().getBarcosSinUbicar()));
     }
 
+    private Command librar() {
+        return new Command("batallaLibrada", null);
+    }
+
+
     private Command celdasPropias() {
-        return new Command("celdasPropias",
-                CeldaDTO.listaDTOs(batalla.getJugadorHumano().getOceano().getCeldas(SituacionCelda.BARCO_SANO),
-                        "barco"));
+        return new Command("celdasPropias", CeldaDTO.listaDTOs(batalla.celdasAguasPropias()));
     }
 
     private Command inicializar() {
@@ -119,6 +125,9 @@ public class PresentadorDesplegarFlota implements Observador {
     public void actualizar(Object evento, Observable origen) {
         if (evento.equals(Batalla.Eventos.cambioFlota)) {
             conexionNavegador.enviarJSON(Commands.create(celdasPropias(), barcos(), leyenda()));
+        }
+        if (evento.equals(Batalla.Eventos.cambioEstado)) {
+            conexionNavegador.enviarJSON(Commands.create(librar()));
         }
     }
 

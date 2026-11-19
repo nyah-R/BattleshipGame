@@ -43,6 +43,22 @@ public class Oceano {
         return celdas;
     }
 
+    public List<Celda> getCeldasVisiblesParaDuenio() {
+        List<Celda> celdas = getCeldas(SituacionCelda.BARCO_SANO);
+        celdas.addAll(getCeldas(SituacionCelda.IMPACTO));
+        celdas.addAll(getCeldas(SituacionCelda.AGUA));
+        return celdas;
+    }
+
+    public List<Celda> getCeldasVisiblesParaOponente() {
+        List<Celda> celdas = getCeldas(SituacionCelda.IMPACTO);
+        celdas.addAll(getCeldas(SituacionCelda.AGUA));
+        return celdas;
+    }
+
+    public List<Celda> getCeldasSinDescubrir() {
+        return getCeldas(SituacionCelda.BARCO_SANO);
+    }
     // ---------Logica de validar creacion oceano + creacion -----------
 
     private void validarCantCeldas() throws IngresoInvalidoException {

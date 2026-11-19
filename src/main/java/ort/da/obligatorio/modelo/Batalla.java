@@ -62,6 +62,21 @@ public class Batalla extends Observable {
 
     protected void cambiarEstado(EstadoBatalla estado) {
         this.estado = estado;
+        notificar(Eventos.cambioEstado);
+        Fachada.getInstancia().notificar(Fachada.Eventos.cambioBatalla);
+    }
+
+    public List<Celda> celdasAguasPropias() {
+        return jugadorHumano.getOceano().getCeldasVisiblesParaDuenio();
+    }
+
+    public List<Celda> celdasAguasEnemigas() {
+        Oceano oceanoEnemigo = jugadorMaquina.getOceano();
+        List<Celda> celdas = oceanoEnemigo.getCeldasVisiblesParaOponente();
+        if (estado.revelaFlotaEnemiga()) {
+            celdas.addAll(oceanoEnemigo.getCeldasSinDescubrir());
+        }
+        return celdas;
     }
 
     // ------------ asignación de nombre y chequeo ---------------
@@ -117,11 +132,11 @@ public class Batalla extends Observable {
             }
         }
         notificar(Eventos.disparoRealizado);
+        Fachada.getInstancia().notificar(Fachada.Eventos.cambioBatalla);
     }
 
     private void finalizar() {
         cambiarEstado(new EstadoFinalizada(this));
-        notificar(Eventos.cambioEstado);
     }
 
     public void librarBatalla() throws IngresoInvalidoException {
@@ -134,7 +149,6 @@ public class Batalla extends Observable {
         }
         jugadorMaquina.ubicarFlotaAleatoria();
         cambiarEstado(new EstadoCombate(this));
-        notificar(Eventos.cambioEstado);
     }
 
 }
