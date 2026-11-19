@@ -30,7 +30,7 @@ public class PresentadorCrearBatalla {
 
     @PostMapping("/crearBatalla")
     public Commands crearBatalla(HttpSession sesionHttp, @RequestParam String nombre, @RequestParam int posTipoTactica,
-            @RequestParam int cantFila, @RequestParam int cantCol,
+            @RequestParam(defaultValue = "0") int cantFila, @RequestParam(defaultValue = "0") int cantCol,
             @RequestParam List<Integer> cantBarcos) throws IngresoInvalidoException {
         TipoTactica tipoTactica = null;
         if (posTipoTactica >= 0) {

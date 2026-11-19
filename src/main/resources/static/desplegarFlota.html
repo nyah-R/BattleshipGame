@@ -71,6 +71,7 @@
             lista.replaceChildren();
             barcos.forEach((barco, indice) => {
                 const li = document.createElement('li');
+                if (indice === 0) li.classList.add('seleccionado');
                 const numero = document.createElement('span');
                 numero.className = 'numero-barco';
                 numero.textContent = String(indice + 1).padStart(2, '0');

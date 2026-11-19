@@ -50,6 +50,10 @@ public class SistemaBatalla {
         return batallasGanadas() * 100 / batallas.size();
     }
 
+    public int totalBatallas() {
+        return batallas.size();
+    }
+    
     // --------------------- Agregar / crear -----------------------------------
 
     public void agregarTipoBarco(String nombre, int tamanio) {

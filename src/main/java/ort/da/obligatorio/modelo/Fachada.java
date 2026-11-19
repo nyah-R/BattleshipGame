@@ -49,6 +49,10 @@ public class Fachada extends Observable {
         return sBatalla.exitoDeCampania();
     }
 
+    public int totalBatallas() {
+        return sBatalla.totalBatallas();
+    }
+
     public void agregarTipoTactica(String nombre) {
         sBatalla.agregarTipoTactica(nombre);
     }

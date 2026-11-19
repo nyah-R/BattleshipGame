@@ -56,7 +56,7 @@ public class Celda {
         return SituacionCelda.LIBRE;
     }
 
-    public void disparar() throws IngresoInvalidoException {
+    public void recibirDisparo() throws IngresoInvalidoException {
         if (isDisparada()) {
             throw new IngresoInvalidoException("La celda ya fue disparada");
         }

@@ -28,7 +28,8 @@ public class Flota {
         for (int i = 0; i < tipos.size(); i++) {
             Integer cant = cantidades.get(i);
             if (cant == null) {
-                throw new IngresoInvalidoException("Debe ingresar una cantidad para cada tipo de barco");
+                cant = 0;
+                cantidades.set(i, 0);
             }
             if (cant < MIN_POR_TIPO || cant > MAX_POR_TIPO) {
                 throw new IngresoInvalidoException("La cantidad de " + tipos.get(i).getNombre()
@@ -57,6 +58,14 @@ public class Flota {
             pos++;
         }
         barcos.add(pos, nuevo);
+    }
+
+    public void registrarHundimiento(Celda celda) {
+        if (!celda.tieneBarco())
+            return;
+        Barco barco = celda.getBarco();
+        if (barco.estaHundido())
+            agregarBarcoHundido(barco);
     }
 
     // ---------- Consultas ----------

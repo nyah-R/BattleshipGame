@@ -47,12 +47,7 @@ public abstract class Jugador {
 
     public void recibirDisparo(int fila, int col) throws IngresoInvalidoException {
         Celda c = oceano.disparar(fila, col);
-        if (c.tieneBarco()) {
-            Barco b = c.getBarco();
-            if (b.estaHundido()) {
-                flota.agregarBarcoHundido(b);
-            }
-        }
+        flota.registrarHundimiento(c);
     }
 
     public void dispararA(Jugador enemigo) throws IngresoInvalidoException {

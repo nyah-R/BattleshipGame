@@ -59,7 +59,7 @@ public class Oceano {
     public List<Celda> getCeldasSinDescubrir() {
         return getCeldas(SituacionCelda.BARCO_SANO);
     }
-    
+
     // ---------Logica de validar creacion oceano + creacion -----------
 
     private void validarCantCeldas() throws IngresoInvalidoException {
@@ -71,7 +71,7 @@ public class Oceano {
         if (cant < MIN_CELDAS || cant > MAX_CELDAS) {
             throw new IngresoInvalidoException(
                     "La cantidad de celdas " + lado + " debe estar entre " + MIN_CELDAS
-                            + " y " + MAX_CELDAS + " (ingresó " + cant + ")");
+                            + " y " + MAX_CELDAS);
         }
     }
 
@@ -154,7 +154,7 @@ public class Oceano {
 
     public Celda disparar(int fila, int col) throws IngresoInvalidoException {
         Celda c = getCelda(fila, col);
-        c.disparar();
+        c.recibirDisparo();
         return c;
 
     }

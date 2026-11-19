@@ -52,7 +52,7 @@ public class PresentadorSalaOperaciones implements Observador {
 
     private Command estadisticas() {
         EstadisticaDTO datosEstadistica = new EstadisticaDTO(fachada.batallasGanadas(), fachada.batallasPerdidas(),
-                fachada.exitoDeCampania());
+                fachada.exitoDeCampania(), fachada.totalBatallas());
         return new Command("estadisticas", datosEstadistica);
     }
 
