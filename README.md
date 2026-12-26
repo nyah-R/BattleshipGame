@@ -4,7 +4,7 @@ Aplicación web de Batalla Naval, jugador contra máquina, con **tres tácticas 
 
 ![Java 21](https://img.shields.io/badge/Java-21-orange) ![Spring Boot 4.1](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E)
 
-> *Web-based Battleship game (player vs. machine) built with Java 21 and Spring Boot, featuring interchangeable AI tactics and real-time updates via Server-Sent Events. Documentation in Spanish.*
+> *Web-based Battleship game (player vs. computer) built with Java 21 and Spring Boot, featuring three interchangeable rule-based opponent strategies and real-time updates via Server-Sent Events. Documentation in Spanish.*
 
 ![Combate en curso](docs/combate.png)
 
